@@ -1,0 +1,65 @@
+name: EShop API Tests (Newman CI/CD)
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  api-test-pipeline:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout HW06 Test Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Clone and Start EShop SUT Backend (http://localhost:3000)
+        run: |
+          git clone --depth 1 https://github.com/ttbhanh/eshop-sut.git ../eshop-sut
+          cd ../eshop-sut/backend
+          npm install
+          nohup node server.js > /tmp/eshop-sut.log 2>&1 &
+          echo "Waiting for EShop backend on http://localhost:3000 ..."
+          for i in $(seq 1 30); do
+            if curl -sf http://localhost:3000/api/products > /dev/null; then
+              echo "EShop SUT is UP!"
+              exit 0
+            fi
+            sleep 1
+          done
+          cat /tmp/eshop-sut.log
+          exit 1
+
+      - name: Install Newman & HTML Reporter
+        run: npm install -g newman newman-reporter-htmlextra
+
+      - name: Run CI Regression Gate (Strict Pass/Fail Gate)
+        run: |
+          mkdir -p reports/newman
+          newman run postman/EShop_CI_Smoke_Collection.json \
+            -e postman/EShop_Local.postman_environment.json \
+            -r "cli,htmlextra" \
+            --reporter-htmlextra-export reports/newman/ci_smoke_report.html
+
+      - name: Run Full EShop Audit Suite (FR-03, FR-07, FR-17 Bug Discovery)
+        if: always()
+        run: |
+          newman run postman/EShop_HW06_Collection.json \
+            -e postman/EShop_Local.postman_environment.json \
+            -r "cli,htmlextra" \
+            --reporter-htmlextra-export reports/newman/ci_full_audit_report.html \
+            --suppress-exit-code
+
+      - name: Upload Newman HTML Reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: newman-api-test-reports
+          path: reports/newman/ci_*.html
