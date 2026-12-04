@@ -1,0 +1,248 @@
+commit bc4212379e955bf9110974fd3dba081374d452c1
+Author: hoangphi117 <nghphi1206@gmail.com>
+Date:   Fri Dec 4 22:10:54 2026 +0700
+
+    docs(stage6): add Excel workbook, PDF reports, AI critique, main report, and README
+
+ README.md                             | Bin 18 -> 19056 bytes
+ reports/ai_critique_audit.md          |  79 ++++---
+ reports/ai_critique_audit.pdf         | Bin 0 -> 432843 bytes
+ reports/fr03_report.md                |  23 +-
+ reports/main_report.md                | 117 ++++++++++
+ reports/main_report.pdf               | Bin 0 -> 465008 bytes
+ scripts/build_excel.py                | 399 ++++++++++++++++++++++++++++++++++
+ scripts/render_pdfs.py                | 279 ++++++++++++++++++++++++
+ test-cases/EShop_HW06_Test_Cases.xlsx | Bin 0 -> 29722 bytes
+ test-cases/fr03_test_cases.csv        |   2 +-
+ test-cases/fr07_test_cases.csv        |   4 +-
+ 11 files changed, 858 insertions(+), 45 deletions(-)
+
+commit bfffbf0f3c861c94ca24cb8c0425e4c5c5541054
+Author: hoangphi117 <nghphi1206@gmail.com>
+Date:   Fri Dec 4 22:04:47 2026 +0700
+
+    docs(cicd): restore green CI gate and document CI/CD pipeline runs
+
+ postman/EShop_CI_Smoke_Collection.json |   2 +-
+ reports/cicd_report.md                 | 102 +++++++++++++++++++++++++++++++++
+ 2 files changed, 103 insertions(+), 1 deletion(-)
+
+commit e142a536db689ff84b29a3ef37b15d1809928d47
+Author: hoangphi117 <nghphi1206@gmail.com>
+Date:   Fri Dec 4 22:03:09 2026 +0700
+
+    ci: trigger 1 failing test case to verify CI failure gate (sample commit 2)
+
+ postman/EShop_CI_Smoke_Collection.json | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit 4ca2988e7eb206af82205df66dbd299ecf699d5f
+Author: hoangphi117 <nghphi1206@gmail.com>
+Date:   Fri Dec 4 22:02:14 2026 +0700
+
+    ci: add GitHub Actions Newman pipeline (sample commit 1 - all passing)
+
+ .github/workflows/api-tests.yml        |  65 ++++
+ .gitignore                             |   5 +
+ postman/EShop_CI_Smoke_Collection.json | 573 +++++++++++++++++++++++++++++++++
+ scripts/build_ci_collection.py         | 231 +++++++++++++
+ 4 files changed, 874 insertions(+)
+
+commit 699cd8dc4bef66840ada2304bdd8e8d0bc78c3de
+Author: hoangphi117 <nghphi1206@gmail.com>
+Date:   Fri Dec 4 21:42:43 2026 +0700
+
+    docs(api3-fr17): document FR-17 bugs and GitHub Issues
+
+ reports/bug_report.md  | 14 +++++++++++++-
+ reports/fr17_report.md | 13 +++++++++++++
+ 2 files changed, 26 insertions(+), 1 deletion(-)
+
+commit f83dac64985e2b6fd324dd99bd9ac04cd4d91494
+Author: hoangphi117 <nghphi1206@gmail.com>
+Date:   Fri Dec 4 21:41:55 2026 +0700
+
+    test(api3-fr17): add postman tests, data_fr17.csv, and newman reports
+
+ postman/EShop_HW06_Collection.json           |  2630 +++++
+ postman/EShop_Local.postman_environment.json |   157 +-
+ postman/data_fr17.csv                        |     9 +
+ reports/fr17_report.md                       |    25 +
+ reports/newman/fr17_datadriven_cli.txt       |   Bin 0 -> 22266 bytes
+ reports/newman/fr17_datadriven_report.html   |  6702 +++++++++++
+ reports/newman/fr17_newman_cli.txt           |   Bin 0 -> 83616 bytes
+ reports/newman/fr17_newman_report.html       | 15487 +++++++++++++++++++++++++
+ scripts/build_collection.py                  |     8 +-
+ scripts/build_fr17_postman.py                |   761 ++
+ 10 files changed, 25765 insertions(+), 14 deletions(-)
+
+commit faeca1313ec31b9647497130979655ac6b762202
+Author: hoangphi117 <nghphi1206@gmail.com>
+Date:   Fri Dec 4 21:37:57 2026 +0700
+
+    feat(api3-fr17): extend with 6 manual domain, calendar, and security test cases
+
+ reports/fr17_report.md         | 14 ++++++++++++++
+ test-cases/fr17_test_cases.csv |  6 ++++++
+ 2 files changed, 20 insertions(+)
+
+commit 16c9dbc0b3a7be5910f19883f15f0cba46edfea3
+Author: hoangphi117 <nghphi1206@gmail.com>
+Date:   Fri Dec 4 21:37:38 2026 +0700
+
+    chore(api3-fr17): human audit and fix AI test cases
+
+ reports/fr17_report.md         | 11 ++++++
+ test-cases/fr17_test_cases.csv | 76 +++++++++++++++++++++---------------------
+ 2 files changed, 49 insertions(+), 38 deletions(-)
+
+commit 4ed996802afff08eab1484b35861eeb03ff8062b
+Author: hoangphi117 <nghphi1206@gmail.com>
+Date:   Fri Dec 4 21:36:37 2026 +0700
+
+    feat(api3-fr17): generate AI test cases using agent skill
+
+ reports/ai_critique_audit.md   | 68 ++++++++++++++++++++++++++++++++++++++----
+ reports/fr17_report.md         | 23 ++++++++++++++
+ test-cases/fr17_test_cases.csv | 39 ++++++++++++++++++++++++
+ 3 files changed, 125 insertions(+), 5 deletions(-)
+
+commit 543dafa19f3bdee1d9320861f7d8fa01dfa835b9
+Author: hoangphi117 <nghphi1206@gmail.com>
+Date:   Fri Dec 4 21:04:32 2026 +0700
+
+    docs(api2-fr07): document FR-07 bugs and GitHub Issues
+
+ reports/bug_report.md  | 32 ++++++++++++++++++++++----------
+ reports/fr07_report.md | 13 +++++++++++++
+ 2 files changed, 35 insertions(+), 10 deletions(-)
+
+commit 76c20337d4596388b820d17be6d50407da7dc724
+Author: hoangphi117 <nghphi1206@gmail.com>
+Date:   Fri Dec 4 21:03:50 2026 +0700
+
+    test(api2-fr07): add postman tests, data_fr07.csv, and newman reports
+
+ postman/EShop_HW06_Collection.json           |  2937 +++++
+ postman/EShop_Local.postman_environment.json |    59 +-
+ postman/data_fr07.csv                        |     9 +
+ reports/fr07_report.md                       |    43 +-
+ reports/newman/fr07_datadriven_cli.txt       |   197 +
+ reports/newman/fr07_datadriven_report.html   |  5134 +++++++
+ reports/newman/fr07_newman_cli.txt           |   Bin 0 -> 77712 bytes
+ reports/newman/fr07_newman_report.html       | 17610 +++++++++++++++++++++++++
+ scripts/build_collection.py                  |   880 ++
+ 9 files changed, 26853 insertions(+), 16 deletions(-)
+
+commit e55353046c2c7cbc616f1ffbf6e6ff4642955332
+Author: hoangphi117 <nghphi1206@gmail.com>
+Date:   Fri Dec 4 21:00:12 2026 +0700
+
+    feat(api2-fr07): extend with 6 manual security and state test cases
+
+ reports/fr07_report.md         | 15 +++++++++++++++
+ test-cases/fr07_test_cases.csv |  6 ++++++
+ 2 files changed, 21 insertions(+)
+
+commit c93a52092de15b71686d0ddc5184177357e7879d
+Author: hoangphi117 <nghphi1206@gmail.com>
+Date:   Fri Dec 4 20:59:51 2026 +0700
+
+    chore(api2-fr07): human audit and fix AI test cases
+
+ reports/fr07_report.md         | 17 ++++++++--
+ test-cases/fr07_test_cases.csv | 76 +++++++++++++++++++++---------------------
+ 2 files changed, 53 insertions(+), 40 deletions(-)
+
+commit 60e506f0cf5f6897f4d74fd70a711e8ecb8b1ca4
+Author: hoangphi117 <nghphi1206@gmail.com>
+Date:   Fri Dec 4 20:59:25 2026 +0700
+
+    feat(api2-fr07): generate AI test cases using agent skill
+
+ reports/ai_critique_audit.md   | 64 ++++++++++++++++++++++++++++++++++++++++++
+ reports/fr07_report.md         | 21 ++++++++++++++
+ test-cases/fr07_test_cases.csv | 39 +++++++++++++++++++++++++
+ 3 files changed, 124 insertions(+)
+
+commit 2e35e1e08e83e5f45f5f0cf28200a06018de6643
+Author: hoangphi117 <nghphi1206@gmail.com>
+Date:   Fri Dec 4 16:40:31 2026 +0700
+
+    docs(api1-fr03): document 7 real bugs and GitHub Issues
+
+ reports/bug_report.md  | 20 ++++++++++++++++++++
+ reports/fr03_report.md | 17 +++++++++++++++++
+ 2 files changed, 37 insertions(+)
+
+commit 414dc0351d6e46f08947827b80a1db5c02bcdec8
+Author: hoangphi117 <nghphi1206@gmail.com>
+Date:   Fri Dec 4 16:39:17 2026 +0700
+
+    test(api1-fr03): add postman collection, environment, data file, and newman report
+
+ postman/EShop_HW06_Collection.json           |  2925 ++++
+ postman/EShop_Local.postman_environment.json |    19 +
+ postman/data_fr03.csv                        |     7 +
+ reports/fr03_report.md                       |    25 +
+ reports/newman/fr03_datadriven_cli.txt       |   116 +
+ reports/newman/fr03_datadriven_report.html   |  2834 ++++
+ reports/newman/fr03_newman_cli.txt           |   634 +
+ reports/newman/fr03_newman_report.html       | 17903 +++++++++++++++++++++++++
+ scripts/build_fr03_postman.py                |   765 ++
+ 9 files changed, 25228 insertions(+)
+
+commit 7f713bb12573816c6653520ee9ba9b54174a253d
+Author: hoangphi117 <nghphi1206@gmail.com>
+Date:   Fri Dec 4 16:35:16 2026 +0700
+
+    feat(api1-fr03): extend with 6 manual security and state test cases
+
+ reports/fr03_report.md         | 15 +++++++++++++++
+ test-cases/fr03_test_cases.csv |  6 ++++++
+ 2 files changed, 21 insertions(+)
+
+commit fb4eeb080409514ecd9a01701e737e6c1855cd7e
+Author: hoangphi117 <nghphi1206@gmail.com>
+Date:   Fri Dec 4 16:34:50 2026 +0700
+
+    chore(api1-fr03): human audit and fix AI test cases
+
+ reports/fr03_report.md         | 15 ++++++++-
+ test-cases/fr03_test_cases.csv | 76 +++++++++++++++++++++---------------------
+ 2 files changed, 52 insertions(+), 39 deletions(-)
+
+commit 1b22c35e61de0e0b69a1778fe72b262b624ad906
+Author: hoangphi117 <nghphi1206@gmail.com>
+Date:   Fri Dec 4 16:34:09 2026 +0700
+
+    feat(api1-fr03): generate AI test cases using agent skill
+
+ reports/ai_critique_audit.md   | 88 ++++++++++++++++++++++++++++++++++++++++++
+ reports/fr03_report.md         | 21 ++++++++++
+ test-cases/fr03_test_cases.csv | 39 +++++++++++++++++++
+ 3 files changed, 148 insertions(+)
+
+commit b6b3089f579ec773f0e585ba450fba6c67ef2f36
+Author: hoangphi117 <nghphi1206@gmail.com>
+Date:   Fri Dec 4 16:27:10 2026 +0700
+
+    feat(agent-skill): design self-drawn diagram, pseudocode, and reusable skill
+
+ agent-skill/README.md                              |  52 ++++++
+ agent-skill/diagram.png                            | Bin 0 -> 119838 bytes
+ agent-skill/eshop-api-test-generator/SKILL.md      |  96 +++++++++++
+ .../references/ai-audit-template.md                |  22 +++
+ .../references/step-prompts.md                     |  90 ++++++++++
+ agent-skill/pseudocode.md                          |  90 ++++++++++
+ agent-skill/pseudocode.py                          | 182 +++++++++++++++++++++
+ 7 files changed, 532 insertions(+)
+
+commit 6dba5971672f6c55031dff27013b047b1dacd000
+Author: hoangphi117 <nghphi1206@gmail.com>
+Date:   Fri Dec 4 12:38:56 2026 +0700
+
+    first commit
+
+ README.md | Bin 0 -> 18 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
