@@ -47,3 +47,28 @@ Sau khi rà soát thủ công toàn bộ 38 test case AI sinh ra đối chiếu 
 | `TC_FR03_042` | Security (`SEC-05`)           | Type confusion bằng JSON Object/Array (`"resetToken": {"$ne": ""}`) trong `POST /api/reset-password`.                                                                                 | **Mẫu bảo mật khuôn mẫu:** Khi hỏi về Injection/Security, AI ưu tiên sinh SQLi dạng chuỗi (`' OR 1=1`) mà quên Express `body-parser` cho phép truyền object lồng nhau gây lỗi `500` hoặc so sánh sai kiểu.                                                        |
 | `TC_FR03_043` | Security (`SEC-07`)           | So sánh chênh lệch phản hồi (Email Enumeration) giữa email đã đăng ký và email chưa tồn tại.                                                                                          | **Mâu thuẫn đặc tả vs bảo mật:** AI mặc định coi `404` cho email không tồn tại là đúng chức năng, bỏ qua góc độ bảo mật chống dò quét tài khoản.                                                                                                                  |
 | `TC_FR03_044` | Security (`SEC-01`, `SEC-06`) | Kiểm tra trạng thái lưu trữ sau `reset-password` (gửi kèm `name`, `id`, `role` giả) bằng cách gọi tiếp `POST /api/login` và `GET /api/users/me`.                                      | **Tư duy đơn request:** AI thường chỉ assert trên response trả về của chính request `reset-password`, ít tự viết chuỗi kiểm chứng hậu kiểm qua `login` + `users/me`.                                                                                              |
+
+---
+
+## Step 4: Execution (Postman + Newman)
+
+- **Target Hostname:** `http://localhost:3000` (`eshop-sut` local backend)
+- **Header Tracing:** Collection-level Pre-request Script tự động chèn `X-Student-Id: 23120320` vào toàn bộ request và ghi log console.
+- **Artifacts:**
+  - Collection: [`postman/EShop_HW06_Collection.json`](../postman/EShop_HW06_Collection.json)
+  - Environment: [`postman/EShop_Local.postman_environment.json`](../postman/EShop_Local.postman_environment.json)
+  - Data-driven CSV: [`postman/data_fr03.csv`](../postman/data_fr03.csv)
+  - Newman HTML Report (Main): [`reports/newman/fr03_newman_report.html`](newman/fr03_newman_report.html)
+  - Newman HTML Report (Data-Driven): [`reports/newman/fr03_datadriven_report.html`](newman/fr03_datadriven_report.html)
+  - Newman CLI Log: [`reports/newman/fr03_newman_cli.txt`](newman/fr03_newman_cli.txt)
+
+### Kết quả thực thi Newman
+
+- **Main Suite (`FR-03 Forgot & Reset Password`):**
+  - Requests executed: **66** (bao gồm 44 test cases chính thức và các bước setup/verify cô lập dữ liệu)
+  - Pre-request scripts executed: **67** (0 lỗi)
+  - Assertions executed: **61** — **44 Passed**, **17 Failed** (phát hiện 7 nhóm lỗi thực tế trên SUT)
+  - Average response time: **8ms**
+- **Data-Driven Suite (`FR-03 Data-Driven Invalid Emails` với `data_fr03.csv`):**
+  - Iterations: **6** (`invalid_no_at`, `empty_email`, `missing_domain`, `whitespace_only`, `sql_injection`, `xss_payload`)
+  - Assertions executed: **6** — **0 Passed**, **6 Failed** (tất cả đều trả về `404` thay vì `400 Bad Request`)

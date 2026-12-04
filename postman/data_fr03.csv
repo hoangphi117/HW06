@@ -1,0 +1,7 @@
+case_name,email,expected_status
+invalid_no_at,testeshop.com,400
+empty_email,,400
+missing_domain,test@,400
+whitespace_only,"   ",400
+sql_injection,' OR '1'='1,400
+xss_payload,<script>alert(1)</script>@eshop.com,400

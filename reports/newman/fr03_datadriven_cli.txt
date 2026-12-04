@@ -1,0 +1,116 @@
+﻿newman
+
+EShop_HW06_API_Test_Suite
+
+Iteration 1/6
+
+□ FR-03 Data-Driven Invalid Emails
+└ DD_FR03 - Forgot Password ({{case_name}})
+  ┌
+  │ 'X-Student-Id:', '23120320', '|', 'POST', '{{baseUrl}}
+  │ /api/forgot-password'
+  └
+  POST http://localhost:3000/api/forgot-password [404 Not Found, 300B, 21ms]
+  1. Status matches expected_status from CSV (400)
+
+Iteration 2/6
+
+└ DD_FR03 - Forgot Password ({{case_name}})
+  ┌
+  │ 'X-Student-Id:', '23120320', '|', 'POST', '{{baseUrl}}
+  │ /api/forgot-password'
+  └
+  POST http://localhost:3000/api/forgot-password [404 Not Found, 300B, 3ms]
+  2. Status matches expected_status from CSV (400)
+
+Iteration 3/6
+
+└ DD_FR03 - Forgot Password ({{case_name}})
+  ┌
+  │ 'X-Student-Id:', '23120320', '|', 'POST', '{{baseUrl}}
+  │ /api/forgot-password'
+  └
+  POST http://localhost:3000/api/forgot-password [404 Not Found, 300B, 2ms]
+  3. Status matches expected_status from CSV (400)
+
+Iteration 4/6
+
+└ DD_FR03 - Forgot Password ({{case_name}})
+  ┌
+  │ 'X-Student-Id:', '23120320', '|', 'POST', '{{baseUrl}}
+  │ /api/forgot-password'
+  └
+  POST http://localhost:3000/api/forgot-password [404 Not Found, 300B, 2ms]
+  4. Status matches expected_status from CSV (400)
+
+Iteration 5/6
+
+└ DD_FR03 - Forgot Password ({{case_name}})
+  ┌
+  │ 'X-Student-Id:', '23120320', '|', 'POST', '{{baseUrl}}
+  │ /api/forgot-password'
+  └
+  POST http://localhost:3000/api/forgot-password [404 Not Found, 300B, 3ms]
+  5. Status matches expected_status from CSV (400)
+
+Iteration 6/6
+
+└ DD_FR03 - Forgot Password ({{case_name}})
+  ┌
+  │ 'X-Student-Id:', '23120320', '|', 'POST', '{{baseUrl}}
+  │ /api/forgot-password'
+  └
+  POST http://localhost:3000/api/forgot-password [404 Not Found, 300B, 2ms]
+  6. Status matches expected_status from CSV (400)
+
+┌─────────────────────────┬─────────────────┬─────────────────┐
+│                         │        executed │          failed │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              iterations │               6 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│                requests │               6 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│            test-scripts │               6 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│      prerequest-scripts │               6 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              assertions │               6 │               6 │
+├─────────────────────────┴─────────────────┴─────────────────┤
+│ total run duration: 398ms                                   │
+├─────────────────────────────────────────────────────────────┤
+│ total data received: 156B (approx)                          │
+├─────────────────────────────────────────────────────────────┤
+│ average response time: 5ms [min: 2ms, max: 21ms, s.d.: 6ms] │
+└─────────────────────────────────────────────────────────────┘
+
+[31m  # [39m[31m failure        [39m[31m detail                                                                                [39m
+[90m    [39m[90m                [39m[90m                                                                                       [39m
+ 1.  AssertionError  Status matches expected_status from CSV (400)                                         
+     iteration: 1    expected response to have status code 400 but got 404                                 
+                     at assertion:0 in test-script                                                         
+                     inside "FR-03 Data-Driven Invalid Emails / DD_FR03 - Forgot Password ({{case_name}})" 
+[90m    [39m[90m                [39m[90m                                                                                       [39m
+ 2.  AssertionError  Status matches expected_status from CSV (400)                                         
+     iteration: 2    expected response to have status code 400 but got 404                                 
+                     at assertion:0 in test-script                                                         
+                     inside "FR-03 Data-Driven Invalid Emails / DD_FR03 - Forgot Password ({{case_name}})" 
+[90m    [39m[90m                [39m[90m                                                                                       [39m
+ 3.  AssertionError  Status matches expected_status from CSV (400)                                         
+     iteration: 3    expected response to have status code 400 but got 404                                 
+                     at assertion:0 in test-script                                                         
+                     inside "FR-03 Data-Driven Invalid Emails / DD_FR03 - Forgot Password ({{case_name}})" 
+[90m    [39m[90m                [39m[90m                                                                                       [39m
+ 4.  AssertionError  Status matches expected_status from CSV (400)                                         
+     iteration: 4    expected response to have status code 400 but got 404                                 
+                     at assertion:0 in test-script                                                         
+                     inside "FR-03 Data-Driven Invalid Emails / DD_FR03 - Forgot Password ({{case_name}})" 
+[90m    [39m[90m                [39m[90m                                                                                       [39m
+ 5.  AssertionError  Status matches expected_status from CSV (400)                                         
+     iteration: 5    expected response to have status code 400 but got 404                                 
+                     at assertion:0 in test-script                                                         
+                     inside "FR-03 Data-Driven Invalid Emails / DD_FR03 - Forgot Password ({{case_name}})" 
+[90m    [39m[90m                [39m[90m                                                                                       [39m
+ 6.  AssertionError  Status matches expected_status from CSV (400)                                         
+     iteration: 6    expected response to have status code 400 but got 404                                 
+                     at assertion:0 in test-script                                                         
+                     inside "FR-03 Data-Driven Invalid Emails / DD_FR03 - Forgot Password ({{case_name}})" 
