@@ -39,11 +39,38 @@ Sau khi rà soát thủ công toàn bộ 38 test case AI sinh ra đối chiếu 
 
 Đã bổ sung **6 test case thủ công** (`TC_FR07_039` – `TC_FR07_044`), nâng tổng số test case của `FR-07` lên **44 test cases**:
 
-| TC_ID         | Kỹ thuật                   | Kịch bản bổ sung                                                                                                                         | Vì sao AI bỏ sót?                                                                                                                                                                      |
-| :------------ | :------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `TC_FR07_039` | Security (`SEC-06`)        | Kiểm tra trạng thái lưu trữ qua `GET /api/cart` sau khi gửi `POST /api/cart` với `price: 1` (thay vì giá DB `30000000`).                 | **Tư duy đơn request (Prompt/Model limitation):** AI thường chỉ kiểm tra response của `POST /api/cart`, không tự viết chuỗi xác minh dữ liệu thực sự lưu trong DB qua `GET /api/cart`. |
-| `TC_FR07_040` | State Transition           | Xung đột trạng thái khi gộp sản phẩm trùng `id = 1`: lần 1 thêm với giá đúng `30000000`, lần 2 thêm tiếp `id = 1` với `price = 1`.       | **Đặc thù nghiệp vụ API:** AI không suy luận tình huống client gửi khác `price` trên cùng `id` trong quy tắc merge giỏ hàng (`FR-07`).                                                 |
-| `TC_FR07_041` | Security / Cross-FR        | Kiểm tra tác động dây chuyền từ `FR-07` sang `FR-08`: đưa item giá giả `10` vào giỏ rồi gọi `POST /api/checkout` với `total_amount: 10`. | **Phạm vi cô lập theo FR:** AI chỉ tập trung vào endpoints của `FR-07` nên bỏ qua kịch bản liên thông khai thác giá sai tới bước thanh toán (`FR-08`).                                 |
-| `TC_FR07_042` | Security (`SEC-02` / IDOR) | Thử truyền `?user_id=1` lên `GET /api/cart` bằng JWT của User thường để kiểm tra lỗi IDOR qua query string.                              | **Mẫu IDOR theo path:** AI hay test IDOR qua path param (`/orders/:id`) hoặc body (`user_id` trong `POST`), nhưng bỏ sót tham số query `?user_id=1` trên `GET`.                        |
-| `TC_FR07_043` | Domain / Type Confusion    | Truyền kiểu boolean `quantity: true` để kiểm tra lỗi ép kiểu truthy trong JavaScript (`true > 0` $\rightarrow$ `true`).                  | **Thiên lệch kiểu dữ liệu EP:** AI hay chọn kiểu sai kinh điển (`"two"`, `null`, `-1`) mà ít nghĩ tới bẫy ép kiểu `boolean -> number` đặc trưng của Node.js/Express.                   |
-| `TC_FR07_044` | Security (`SEC-04`)        | Kiểm tra Stored XSS: gửi `<img src=x onerror=alert(1)>` vào `name` rồi đọc lại qua `GET /api/cart`.                                      | **Thiếu kiểm chứng vòng đời lưu trữ:** AI chỉ kiểm tra phản hồi ngay lúc `POST`, bỏ qua bước đọc lại dữ liệu đã lưu ở `GET` để phát hiện Stored XSS.                                   |
+| TC_ID         | Kỹ thuật                   | Kịch bản bổ sung                                                                                                                       | Vì sao AI bỏ sót?                                                                                                                                                                      |
+| :------------ | :------------------------- | :------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `TC_FR07_039` | Security (`SEC-06`)        | Kiểm tra trạng thái lưu trữ qua `GET /api/cart` sau khi gửi `POST /api/cart` với `price: 1` (thay vì giá DB `30000000`).               | **Tư duy đơn request (Prompt/Model limitation):** AI thường chỉ kiểm tra response của `POST /api/cart`, không tự viết chuỗi xác minh dữ liệu thực sự lưu trong DB qua `GET /api/cart`. |
+| `TC_FR07_040` | State Transition           | Xung đột trạng thái khi gộp sản phẩm trùng `id = 1`: lần 1 thêm với giá đúng `30000000`, lần 2 thêm tiếp `id = 1` với `price = 1`.     | **Đặc thù nghiệp vụ API:** AI không suy luận tình huống client gửi khác `price` trên cùng `id` trong quy tắc merge giỏ hàng (`FR-07`).                                                 |
+| `TC_FR07_041` | Security / Cross-FR        | Kiểm tra tác động dây chuyền từ `FR-07` sang `FR-08`: đưa item giá giả `1` vào giỏ rồi gọi `POST /api/checkout` với `total_amount: 1`. | **Phạm vi cô lập theo FR:** AI chỉ tập trung vào endpoints của `FR-07` nên bỏ qua kịch bản liên thông khai thác giá sai tới bước thanh toán (`FR-08`).                                 |
+| `TC_FR07_042` | Security (`SEC-02` / IDOR) | Thử truyền `?user_id=1` lên `GET /api/cart` bằng JWT của User thường để kiểm tra lỗi IDOR qua query string.                            | **Mẫu IDOR theo path:** AI hay test IDOR qua path param (`/orders/:id`) hoặc body (`user_id` trong `POST`), nhưng bỏ sót tham số query `?user_id=1` trên `GET`.                        |
+| `TC_FR07_043` | Domain / Type Confusion    | Truyền kiểu boolean `quantity: true` để kiểm tra lỗi ép kiểu truthy trong JavaScript (`true > 0` $\rightarrow$ `true`).                | **Thiên lệch kiểu dữ liệu EP:** AI hay chọn kiểu sai kinh điển (`"two"`, `null`, `-1`) mà ít nghĩ tới bẫy ép kiểu `boolean -> number` đặc trưng của Node.js/Express.                   |
+| `TC_FR07_044` | Security (`SEC-04`)        | Kiểm tra Stored XSS: gửi `<img src=x onerror=alert(1)>` vào `name` rồi đọc lại qua `GET /api/cart`.                                    | **Thiếu kiểm chứng vòng đời lưu trữ:** AI chỉ kiểm tra phản hồi ngay lúc `POST`, bỏ qua bước đọc lại dữ liệu đã lưu ở `GET` để phát hiện Stored XSS.                                   |
+
+---
+
+## Step 4: Execution (Postman + Newman)
+
+- **Target Hostname:** `http://localhost:3000` (`eshop-sut` local backend)
+- **Header Tracing:** Collection-level Pre-request Script tự động chèn `X-Student-Id: 23120320` vào toàn bộ request và ghi log console.
+- **Artifacts:**
+  - Collection: [`postman/EShop_HW06_Collection.json`](../postman/EShop_HW06_Collection.json)
+  - Collection Builder: [`scripts/build_collection.py`](../scripts/build_collection.py)
+  - Environment: [`postman/EShop_Local.postman_environment.json`](../postman/EShop_Local.postman_environment.json)
+  - Data-driven CSV: [`postman/data_fr07.csv`](../postman/data_fr07.csv)
+  - Newman HTML Report (Main): [`reports/newman/fr07_newman_report.html`](newman/fr07_newman_report.html)
+  - Newman CLI Log (Main): [`reports/newman/fr07_newman_cli.txt`](newman/fr07_newman_cli.txt)
+  - Newman HTML Report (Data-Driven): [`reports/newman/fr07_datadriven_report.html`](newman/fr07_datadriven_report.html)
+  - Newman CLI Log (Data-Driven): [`reports/newman/fr07_datadriven_cli.txt`](newman/fr07_datadriven_cli.txt)
+
+### Kết quả thực thi Newman
+
+- **Main Suite (`FR-07 Shopping Cart`):**
+  - Requests executed: **64** (44 test cases chính thức + các bước setup/verify cô lập dữ liệu cho User A, User B, User C và Admin)
+  - Pre-request scripts executed: **65** (0 lỗi)
+  - Assertions executed: **59** — **33 Passed**, **26 Failed** (phát hiện 5 nhóm lỗi thực tế nghiêm trọng trên SUT)
+  - Average response time: **4ms**
+- **Data-Driven Suite (`FR-07 Data-Driven Boundary Inputs` với `data_fr07.csv`):**
+  - Iterations: **8** (`valid_min_qty`, `zero_qty`, `negative_qty`, `decimal_qty`, `zero_price`, `negative_price`, `empty_name`, `negative_id`)
+  - Requests executed: **16** | Assertions executed: **8** — **1 Passed** (`valid_min_qty`), **7 Failed** (toàn bộ 7 input bất hợp lệ đều trả `200 OK` thay vì `400 Bad Request`)

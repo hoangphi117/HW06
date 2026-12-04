@@ -1,0 +1,197 @@
+﻿newman
+
+EShop_HW06_API_Test_Suite
+
+Iteration 1/8
+
+□ FR-07 Data-Driven Boundary Inputs
+└ [Setup DD_FR07] Login default user
+  ┌
+  │ 'X-Student-Id:', '23120320', '|', 'POST', '{{baseUrl}}
+  │ /api/login'
+  └
+  POST http://localhost:3000/api/login [200 OK, 635B, 21ms]
+
+└ DD_FR07 - Add to Cart ({{case_name}})
+  ┌
+  │ 'X-Student-Id:', '23120320', '|', 'POST', '{{baseUrl}}
+  │ /api/cart'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 3ms]
+  √  Status matches expected_status from CSV (200)
+
+Iteration 2/8
+
+└ [Setup DD_FR07] Login default user
+  ┌
+  │ 'X-Student-Id:', '23120320', '|', 'POST', '{{baseUrl}}
+  │ /api/login'
+  └
+  POST http://localhost:3000/api/login [200 OK, 635B, 6ms]
+
+└ DD_FR07 - Add to Cart ({{case_name}})
+  ┌
+  │ 'X-Student-Id:', '23120320', '|', 'POST', '{{baseUrl}}
+  │ /api/cart'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 2ms]
+  1. Status matches expected_status from CSV (400)
+
+Iteration 3/8
+
+└ [Setup DD_FR07] Login default user
+  ┌
+  │ 'X-Student-Id:', '23120320', '|', 'POST', '{{baseUrl}}
+  │ /api/login'
+  └
+  POST http://localhost:3000/api/login [200 OK, 635B, 2ms]
+
+└ DD_FR07 - Add to Cart ({{case_name}})
+  ┌
+  │ 'X-Student-Id:', '23120320', '|', 'POST', '{{baseUrl}}
+  │ /api/cart'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 2ms]
+  2. Status matches expected_status from CSV (400)
+
+Iteration 4/8
+
+└ [Setup DD_FR07] Login default user
+  ┌
+  │ 'X-Student-Id:', '23120320', '|', 'POST', '{{baseUrl}}
+  │ /api/login'
+  └
+  POST http://localhost:3000/api/login [200 OK, 635B, 6ms]
+
+└ DD_FR07 - Add to Cart ({{case_name}})
+  ┌
+  │ 'X-Student-Id:', '23120320', '|', 'POST', '{{baseUrl}}
+  │ /api/cart'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 4ms]
+  3. Status matches expected_status from CSV (400)
+
+Iteration 5/8
+
+└ [Setup DD_FR07] Login default user
+  ┌
+  │ 'X-Student-Id:', '23120320', '|', 'POST', '{{baseUrl}}
+  │ /api/login'
+  └
+  POST http://localhost:3000/api/login [200 OK, 635B, 5ms]
+
+└ DD_FR07 - Add to Cart ({{case_name}})
+  ┌
+  │ 'X-Student-Id:', '23120320', '|', 'POST', '{{baseUrl}}
+  │ /api/cart'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 2ms]
+  4. Status matches expected_status from CSV (400)
+
+Iteration 6/8
+
+└ [Setup DD_FR07] Login default user
+  ┌
+  │ 'X-Student-Id:', '23120320', '|', 'POST', '{{baseUrl}}
+  │ /api/login'
+  └
+  POST http://localhost:3000/api/login [200 OK, 635B, 4ms]
+
+└ DD_FR07 - Add to Cart ({{case_name}})
+  ┌
+  │ 'X-Student-Id:', '23120320', '|', 'POST', '{{baseUrl}}
+  │ /api/cart'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 2ms]
+  5. Status matches expected_status from CSV (400)
+
+Iteration 7/8
+
+└ [Setup DD_FR07] Login default user
+  ┌
+  │ 'X-Student-Id:', '23120320', '|', 'POST', '{{baseUrl}}
+  │ /api/login'
+  └
+  POST http://localhost:3000/api/login [200 OK, 635B, 2ms]
+
+└ DD_FR07 - Add to Cart ({{case_name}})
+  ┌
+  │ 'X-Student-Id:', '23120320', '|', 'POST', '{{baseUrl}}
+  │ /api/cart'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 4ms]
+  6. Status matches expected_status from CSV (400)
+
+Iteration 8/8
+
+└ [Setup DD_FR07] Login default user
+  ┌
+  │ 'X-Student-Id:', '23120320', '|', 'POST', '{{baseUrl}}
+  │ /api/login'
+  └
+  POST http://localhost:3000/api/login [200 OK, 635B, 3ms]
+
+└ DD_FR07 - Add to Cart ({{case_name}})
+  ┌
+  │ 'X-Student-Id:', '23120320', '|', 'POST', '{{baseUrl}}
+  │ /api/cart'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 3ms]
+  7. Status matches expected_status from CSV (400)
+
+┌─────────────────────────┬─────────────────┬─────────────────┐
+│                         │        executed │          failed │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              iterations │               8 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│                requests │              16 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│            test-scripts │              16 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│      prerequest-scripts │              16 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              assertions │               8 │               7 │
+├─────────────────────────┴─────────────────┴─────────────────┤
+│ total run duration: 1543ms                                  │
+├─────────────────────────────────────────────────────────────┤
+│ total data received: 3.14kB (approx)                        │
+├─────────────────────────────────────────────────────────────┤
+│ average response time: 4ms [min: 2ms, max: 21ms, s.d.: 4ms] │
+└─────────────────────────────────────────────────────────────┘
+
+[31m  # [39m[31m failure        [39m[31m detail                                                                             [39m
+[90m    [39m[90m                [39m[90m                                                                                    [39m
+ 1.  AssertionError  Status matches expected_status from CSV (400)                                      
+     iteration: 2    expected response to have status code 400 but got 200                              
+                     at assertion:0 in test-script                                                      
+                     inside "FR-07 Data-Driven Boundary Inputs / DD_FR07 - Add to Cart ({{case_name}})" 
+[90m    [39m[90m                [39m[90m                                                                                    [39m
+ 2.  AssertionError  Status matches expected_status from CSV (400)                                      
+     iteration: 3    expected response to have status code 400 but got 200                              
+                     at assertion:0 in test-script                                                      
+                     inside "FR-07 Data-Driven Boundary Inputs / DD_FR07 - Add to Cart ({{case_name}})" 
+[90m    [39m[90m                [39m[90m                                                                                    [39m
+ 3.  AssertionError  Status matches expected_status from CSV (400)                                      
+     iteration: 4    expected response to have status code 400 but got 200                              
+                     at assertion:0 in test-script                                                      
+                     inside "FR-07 Data-Driven Boundary Inputs / DD_FR07 - Add to Cart ({{case_name}})" 
+[90m    [39m[90m                [39m[90m                                                                                    [39m
+ 4.  AssertionError  Status matches expected_status from CSV (400)                                      
+     iteration: 5    expected response to have status code 400 but got 200                              
+                     at assertion:0 in test-script                                                      
+                     inside "FR-07 Data-Driven Boundary Inputs / DD_FR07 - Add to Cart ({{case_name}})" 
+[90m    [39m[90m                [39m[90m                                                                                    [39m
+ 5.  AssertionError  Status matches expected_status from CSV (400)                                      
+     iteration: 6    expected response to have status code 400 but got 200                              
+                     at assertion:0 in test-script                                                      
+                     inside "FR-07 Data-Driven Boundary Inputs / DD_FR07 - Add to Cart ({{case_name}})" 
+[90m    [39m[90m                [39m[90m                                                                                    [39m
+ 6.  AssertionError  Status matches expected_status from CSV (400)                                      
+     iteration: 7    expected response to have status code 400 but got 200                              
+                     at assertion:0 in test-script                                                      
+                     inside "FR-07 Data-Driven Boundary Inputs / DD_FR07 - Add to Cart ({{case_name}})" 
+[90m    [39m[90m                [39m[90m                                                                                    [39m
+ 7.  AssertionError  Status matches expected_status from CSV (400)                                      
+     iteration: 8    expected response to have status code 400 but got 200                              
+                     at assertion:0 in test-script                                                      
+                     inside "FR-07 Data-Driven Boundary Inputs / DD_FR07 - Add to Cart ({{case_name}})" 
