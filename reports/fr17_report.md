@@ -32,3 +32,17 @@ Sau khi rà soát thủ công toàn bộ 38 test case AI sinh ra đối chiếu 
 | **VALID**      |  **30**  | 78.9% | `TC_FR17_003–013`, `015–017`, `019–021`, `023–029`, `031`, `033–037` — đúng đặc tả, phủ phân hoạch biên 6 trường coupon, phân quyền Admin (`SEC-03`), và schema response. |
 | **INCOMPLETE** |  **6**   | 15.8% | `001`, `002`, `014`, `030`, `032`, `038` — `001` & `002` giả định cứng HTTP `201` trong khi EShop trả `200 OK` (`{"message":"Coupon created","id":...}`); `014`, `030`, `032` thiếu bước hậu kiểm `GET /api/coupons` xác nhận DB không bị hỏng/ghi đè `id=999`; `038` thiếu kiểm tra `Content-Type` và rò rỉ `SQLITE_ERROR`/`node_modules`. Đã sửa bổ sung đầy đủ. |
 | **INVALID**    |  **2**   | 5.3% | - `TC_FR17_018`: AI tự suy diễn endpoint `PUT /api/admin/coupons/:id` (cập nhật mã) theo mẫu CRUD thông thường, trong khi `api_specification.md` Mục 6.4 & `FR-17` chỉ có Thêm/Xem/Xóa (không có Sửa). Đã sửa thành test tạo lại đúng `code` sau khi `DELETE`.<br>- `TC_FR17_022`: AI gọi sang `POST /api/apply-coupon` (`FR-09`) với `user_id=2` cố định chưa cô lập ngữ cảnh. Đã sửa thành test khép kín vòng đời `POST -> GET -> DELETE -> GET` của `FR-17`. |
+---
+
+## Step 3: Manual Extension ($\ge 5$ Test Cases Missed by AI)
+
+Đã bổ sung **6 test case thủ công** (`TC_FR17_039` – `TC_FR17_044`), nâng tổng số test case của `FR-17` lên **44 test cases**:
+
+| TC_ID | Kỹ thuật | Kịch bản bổ sung | Vì sao AI bỏ sót? |
+| :--- | :--- | :--- | :--- |
+| `TC_FR17_039` | Domain Partition (`BVA`) | Tạo coupon `type: "percent"` với `discount_value: 150` (`> 100%`). | **Giới hạn ngữ nghĩa đặc tả:** Đặc tả chỉ ghi `discount_value` dương (`> 0`), AI chỉ test biên dưới (`0`, `-10`) mà không suy luận biên trên `<= 100` theo ngữ cảnh phần trăm. |
+| `TC_FR17_040` | Domain Partition (`EP`) | Tạo coupon với `expired_at: "2020-01-01"` (ngày trong quá khứ). | **Thiên lệch kiểm tra định dạng:** AI chỉ kiểm tra chuỗi sai định dạng (`"not-a-date"`), bỏ qua chuỗi đúng định dạng `YYYY-MM-DD` nhưng vi phạm thời gian hiệu lực. |
+| `TC_FR17_041` | Domain Partition (`BVA`) | Tạo coupon với ngày lịch bất hợp lệ `expired_at: "2025-02-30"`. | **Bẫy regex ngày tháng:** AI mặc định chuỗi khớp `YYYY-MM-DD` là hợp lệ, bỏ qua kiểm chứng ngày lịch thực tế (tháng 2 không có ngày 30). |
+| `TC_FR17_042` | State / Normalization | Tạo mã `"save10 "` (chữ thường + khoảng trắng cuối) khi `"SAVE10"` đã tồn tại. | **Trùng lặp tuyệt đối:** AI chỉ test trùng chuỗi giống hệt (`STATE_NEW`), bỏ qua lỗi chuẩn hóa `trim()`/`toUpperCase()` của trường `code`. |
+| `TC_FR17_043` | Security (`SEC-04`) | Gửi `<img src=x onerror=alert(1)>` vào `code` rồi đọc lại qua `GET /api/coupons` kiểm tra Stored XSS. | **Tư duy đơn request:** AI chỉ assert ngay response của `POST`, bỏ qua bước đọc lại danh sách `GET /api/coupons` để phát hiện XSS lưu trữ. |
+| `TC_FR17_044` | Security (`SEC-03` + `SEC-06`) | Dùng JWT của User thường gọi `POST /api/admin/coupons` kèm body `"role": "admin"`. | **Tách rời quy tắc bảo mật:** AI tách riêng test `SEC-03` và `SEC-06` mà không kết hợp kiểm tra trường hợp middleware lấy nhầm `req.body.role`. |
