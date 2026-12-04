@@ -71,3 +71,16 @@ Sau khi rà soát thủ công toàn bộ 38 test case AI sinh ra đối chiếu 
 - **Data-Driven Suite (`FR-17 Data-Driven Boundary Inputs` với `data_fr17.csv`):**
   - Iterations: **8** (`valid_percent_min`, `invalid_type`, `zero_discount`, `negative_discount`, `over_100_percent`, `negative_min_order`, `zero_max_uses`, `past_expired_date`)
   - Requests executed: **24** | Assertions executed: **8** — **1 Passed** (`valid_percent_min`), **7 Failed** (toàn bộ 7 input bất hợp lệ đều trả `200 OK` thay vì `400 Bad Request`)
+---
+
+## Step 5: Bug Reporting
+
+Tổng hợp **5 lỗi thật** phát hiện từ kết quả chạy Newman trên `FR-17` (bao gồm các lỗi nghiêm trọng do Manual Extension phát hiện như **BUG-FR17-02** case/whitespace bypass, **BUG-FR17-03** Stored XSS, **BUG-FR17-04** `>100%` / `Feb 30` validation):
+
+1. **BUG-FR17-01 (Critical — `SEC-03` / `FR-12`):** Broken Access Control trên cả 3 endpoint (`GET /api/coupons`, `POST /api/admin/coupons`, `DELETE /api/admin/coupons/:id`) — user thường (`role=user`) vẫn thực thi thành công (`200 OK`) -> [Issue #13](https://github.com/hoangphi117/HW06/issues/13)
+2. **BUG-FR17-02 (High — `FR-17` / Error Handling):** Tạo trùng `code` gây **`500 Internal Server Error`** thay vì `409`/`400`, trong khi `"save10 "` (thường + khoảng trắng) lại vượt kiểm tra trùng và trả `200 OK` -> [Issue #14](https://github.com/hoangphi117/HW06/issues/14)
+3. **BUG-FR17-03 (High — `SEC-04`):** Stored XSS khi `POST /api/admin/coupons` lưu `<img src=x onerror=alert(1)>` vào `code` và `GET /api/coupons` trả ra không escape -> [Issue #15](https://github.com/hoangphi117/HW06/issues/15)
+4. **BUG-FR17-04 (Medium — `FR-17`):** `DELETE /api/admin/coupons/:id` trả `200 OK` cho ID không tồn tại (`999999`), ID đã xóa, và ID dạng chữ (`/abc`) thay vì `404`/`400` -> [Issue #16](https://github.com/hoangphi117/HW06/issues/16)
+5. **BUG-FR17-05 (Medium — `FR-17`):** `POST /api/admin/coupons` thiếu hoàn toàn validation đầu vào (`discount_value <= 0` hoặc `150%`, `min_order_amount = -1`, `max_uses_per_user = 0 / 1.5`, `expired_at = "2020-01-01" / "2025-02-30"`, `null`, `{}`) -> [Issue #17](https://github.com/hoangphi117/HW06/issues/17)
+
+Chi tiết xem tại [`reports/bug_report.md`](bug_report.md).
