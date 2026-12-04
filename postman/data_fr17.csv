@@ -1,0 +1,9 @@
+case_name,code_prefix,type,discount_value,min_order_amount,expired_at,max_uses_per_user,expected_status
+valid_percent_min,DD_PCT,percent,15,0,2027-12-31,1,200
+invalid_type,DD_TYPE,cashback,10,0,2027-12-31,1,400
+zero_discount,DD_ZERO,percent,0,0,2027-12-31,1,400
+negative_discount,DD_NEG,fixed,-10000,0,2027-12-31,1,400
+over_100_percent,DD_OVER,percent,150,0,2027-12-31,1,400
+negative_min_order,DD_MIN,fixed,10000,-1,2027-12-31,1,400
+zero_max_uses,DD_USES,percent,10,0,2027-12-31,0,400
+past_expired_date,DD_PAST,fixed,10000,0,2020-01-01,1,400

@@ -46,3 +46,28 @@ Sau khi rà soát thủ công toàn bộ 38 test case AI sinh ra đối chiếu 
 | `TC_FR17_042` | State / Normalization | Tạo mã `"save10 "` (chữ thường + khoảng trắng cuối) khi `"SAVE10"` đã tồn tại. | **Trùng lặp tuyệt đối:** AI chỉ test trùng chuỗi giống hệt (`STATE_NEW`), bỏ qua lỗi chuẩn hóa `trim()`/`toUpperCase()` của trường `code`. |
 | `TC_FR17_043` | Security (`SEC-04`) | Gửi `<img src=x onerror=alert(1)>` vào `code` rồi đọc lại qua `GET /api/coupons` kiểm tra Stored XSS. | **Tư duy đơn request:** AI chỉ assert ngay response của `POST`, bỏ qua bước đọc lại danh sách `GET /api/coupons` để phát hiện XSS lưu trữ. |
 | `TC_FR17_044` | Security (`SEC-03` + `SEC-06`) | Dùng JWT của User thường gọi `POST /api/admin/coupons` kèm body `"role": "admin"`. | **Tách rời quy tắc bảo mật:** AI tách riêng test `SEC-03` và `SEC-06` mà không kết hợp kiểm tra trường hợp middleware lấy nhầm `req.body.role`. |
+---
+
+## Step 4: Execution (Postman + Newman)
+
+- **Target Hostname:** `http://localhost:3000` (`eshop-sut` local backend)
+- **Header Tracing:** Collection-level Pre-request Script tự động chèn `X-Student-Id: 23120320` vào toàn bộ request và ghi log console.
+- **Artifacts:**
+  - Collection: [`postman/EShop_HW06_Collection.json`](../postman/EShop_HW06_Collection.json)
+  - Collection Builders: [`scripts/build_collection.py`](../scripts/build_collection.py), [`scripts/build_fr17_postman.py`](../scripts/build_fr17_postman.py)
+  - Environment: [`postman/EShop_Local.postman_environment.json`](../postman/EShop_Local.postman_environment.json)
+  - Data-driven CSV: [`postman/data_fr17.csv`](../postman/data_fr17.csv)
+  - Newman HTML Report (Main): [`reports/newman/fr17_newman_report.html`](newman/fr17_newman_report.html)
+  - Newman CLI Log (Main): [`reports/newman/fr17_newman_cli.txt`](newman/fr17_newman_cli.txt)
+  - Newman HTML Report (Data-Driven): [`reports/newman/fr17_datadriven_report.html`](newman/fr17_datadriven_report.html)
+  - Newman CLI Log (Data-Driven): [`reports/newman/fr17_datadriven_cli.txt`](newman/fr17_datadriven_cli.txt)
+
+### Kết quả thực thi Newman
+
+- **Main Suite (`FR-17 Coupon Management`):**
+  - Requests executed: **79** (55 requests trong folder cho 44 test cases chính thức + setup/verify + 24 sub-requests tự động dọn coupon tạm để giữ DB sạch `4` coupon mẫu ban đầu)
+  - Pre-request scripts executed: **56** (0 lỗi)
+  - Assertions executed: **53** — **28 Passed**, **25 Failed** (phát hiện 5 nhóm lỗi thực tế nghiêm trọng trên SUT)
+- **Data-Driven Suite (`FR-17 Data-Driven Boundary Inputs` với `data_fr17.csv`):**
+  - Iterations: **8** (`valid_percent_min`, `invalid_type`, `zero_discount`, `negative_discount`, `over_100_percent`, `negative_min_order`, `zero_max_uses`, `past_expired_date`)
+  - Requests executed: **24** | Assertions executed: **8** — **1 Passed** (`valid_percent_min`), **7 Failed** (toàn bộ 7 input bất hợp lệ đều trả `200 OK` thay vì `400 Bad Request`)

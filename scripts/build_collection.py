@@ -1,6 +1,7 @@
 import json
 from pathlib import Path
 import build_fr03_postman as fr03_mod
+import build_fr17_postman as fr17_mod
 
 
 def make_req(
@@ -869,6 +870,11 @@ collection = {
             "item": build_fr07_items(),
         },
         build_fr07_data_driven_folder(),
+        {
+            "name": "FR-17 Coupon Management",
+            "item": fr17_mod.build_fr17_items(make_req),
+        },
+        fr17_mod.build_fr17_data_driven_folder(make_req),
     ],
 }
 
@@ -876,5 +882,5 @@ out_path = Path("postman/EShop_HW06_Collection.json")
 out_path.write_text(json.dumps(collection, indent=2, ensure_ascii=False), encoding="utf-8")
 print(
     f"Wrote {out_path}: FR-03={len(collection['item'][0]['item'])} items, "
-    f"FR-07={len(collection['item'][2]['item'])} items."
+    f"FR-07={len(collection['item'][2]['item'])}, FR-17={len(collection['item'][4]['item'])} items."
 )
