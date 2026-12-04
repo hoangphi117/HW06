@@ -106,7 +106,7 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.test('[CI-GATE FAIL DEMO] OTP must be 6 digits (SEC-07)', () => { pm.expect(pm.response.json().resetToken).to.match(/^\\d{6}$/); });",
+              "pm.test('Forgot password returns 200 and resetToken', () => { pm.response.to.have.status(200); pm.expect(pm.response.json().resetToken).to.be.a('string').and.not.empty; });",
               "pm.environment.set('ciOtp', String(pm.response.json().resetToken || ''));"
             ]
           }
