@@ -74,3 +74,16 @@ Sau khi rà soát thủ công toàn bộ 38 test case AI sinh ra đối chiếu 
 - **Data-Driven Suite (`FR-07 Data-Driven Boundary Inputs` với `data_fr07.csv`):**
   - Iterations: **8** (`valid_min_qty`, `zero_qty`, `negative_qty`, `decimal_qty`, `zero_price`, `negative_price`, `empty_name`, `negative_id`)
   - Requests executed: **16** | Assertions executed: **8** — **1 Passed** (`valid_min_qty`), **7 Failed** (toàn bộ 7 input bất hợp lệ đều trả `200 OK` thay vì `400 Bad Request`)
+---
+
+## Step 5: Bug Reporting
+
+Tổng hợp **5 lỗi thật** phát hiện từ kết quả chạy Newman trên `FR-07` (trong đó 2 lỗi nghiêm trọng nhất là **BUG-FR07-01** và **BUG-FR07-02** do các test case thủ công ở Step 3 phát hiện mà AI bỏ sót):
+
+1. **BUG-FR07-01 (Critical — `SEC-06` / `FR-08`):** `POST /api/cart` chấp nhận `price: 1` từ client và `POST /api/checkout` cho phép thanh toán đơn iPhone `30,000,000` VND với `total_amount: 1` (`GET /api/orders/:id` xác nhận `total_amount: 1`) -> [Issue #8](https://github.com/hoangphi117/HW06/issues/8)
+2. **BUG-FR07-02 (High — `SEC-04`):** Stored XSS khi `POST /api/cart` lưu nguyên `<img src=x onerror=alert(1)>` vào `name` và `GET /api/cart` trả về không escape -> [Issue #9](https://github.com/hoangphi117/HW06/issues/9)
+3. **BUG-FR07-03 (High — `FR-07`):** Thêm trùng `product_id` qua `POST /api/cart` chèn nhiều dòng trùng lặp (2–3 rows) thay vì cộng dồn `quantity` -> [Issue #10](https://github.com/hoangphi117/HW06/issues/10)
+4. **BUG-FR07-04 (High — `FR-07` / `FR-08`):** Sau khi `POST /api/checkout` thành công (`200 OK`), giỏ hàng không bị xóa rỗng (`GET /api/cart` vẫn giữ nguyên 4 dòng cũ) -> [Issue #11](https://github.com/hoangphi117/HW06/issues/11)
+5. **BUG-FR07-05 (Medium — `FR-07` / `SEC-05`):** `POST /api/cart` không kiểm tra đầu vào: trả `200 OK` cho `quantity <= 0`, số thập phân, chuỗi `"two"`, `null`, `boolean true`, `price <= 0`, `id = -1 / 999999 / "1 OR 1=1"`, `name = ""` và `{}` -> [Issue #12](https://github.com/hoangphi117/HW06/issues/12)
+
+Chi tiết xem tại [`reports/bug_report.md`](bug_report.md).
