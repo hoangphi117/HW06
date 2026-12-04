@@ -1,3 +1,30 @@
+commit a72fe988f8ba978fbaf402808660ef37e297308c
+Author: hoangphi117 <nghphi1206@gmail.com>
+Date:   Fri Dec 4 22:24:43 2026 +0700
+
+    docs(stage6): split AI critique and AI audit report into separate md and pdf files
+
+ README.md                                          | Bin 19056 -> 19908 bytes
+ agent-skill/README.md                              |  11 ++--
+ .../{ai_critique_audit.md => ai_audit_report.md}   |  35 ++---------
+ reports/ai_audit_report.pdf                        | Bin 0 -> 426539 bytes
+ reports/ai_critique.md                             |  16 +++++
+ reports/ai_critique.pdf                            | Bin 0 -> 107105 bytes
+ reports/ai_critique_audit.pdf                      | Bin 432843 -> 0 bytes
+ reports/main_report.md                             |  65 +++++++++++----------
+ reports/main_report.pdf                            | Bin 465008 -> 466795 bytes
+ scripts/render_pdfs.py                             |  11 +---
+ 10 files changed, 62 insertions(+), 76 deletions(-)
+
+commit 75e40389625f136a5682c8adbaf5f83112c75d27
+Author: hoangphi117 <nghphi1206@gmail.com>
+Date:   Fri Dec 4 22:11:04 2026 +0700
+
+    docs(stage6): add git_commit_log.txt for submission audit
+
+ git_commit_log.txt | 248 +++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 248 insertions(+)
+
 commit bc4212379e955bf9110974fd3dba081374d452c1
 Author: hoangphi117 <nghphi1206@gmail.com>
 Date:   Fri Dec 4 22:10:54 2026 +0700
