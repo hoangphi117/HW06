@@ -1,29 +1,19 @@
-# AI Critique & AI Audit Report (HW06 – API Testing)
+# AI Audit Report — Interaction Log (HW06 – API Testing)
 
 > **Mandatory Declaration (Section 9):**
-> _"I use AI tools for the following tasks,"_
->
+> *"I use AI tools for the following tasks,"*
 > - Designing and structuring the reusable Agent Skill (`eshop-api-test-generator`) and pseudocode.
 > - Multi-step specification extraction and test case generation (`Pass 0`–`Pass 4`) for `FR-03`, `FR-07`, and `FR-17`.
 > - Assisting with Postman Collection JSON / Newman script scaffolding and CI/CD YAML drafting.
->   _(All AI outputs were strictly audited, corrected, extended with manual security/state cases, and executed locally against `http://localhost:3000` by student `23120320`.)_
+> *(All AI outputs were strictly audited, corrected, extended with manual security/state cases, and executed locally against `http://localhost:3000` by student `23120320`.)*
+
+- **Companion AI Critique (243 words):** [`reports/ai_critique.md`](ai_critique.md) | [`reports/ai_critique.pdf`](ai_critique.pdf)
 
 ---
 
-## Part 1: AI Critique (200–300 words, Mandatory)
-
-Applying our custom four-pass `eshop-api-test-generator` Agent Skill significantly accelerated baseline API test design, systematically producing 114 structured test cases across `FR-03`, `FR-07`, and `FR-17` (38 per feature) covering Equivalence Partitioning, Boundary Value Analysis, State Transitions, `SEC-01`–`SEC-07`, and JSON schemas. However, strict human auditing revealed critical weaknesses showing that AI outputs cannot be trusted blindly without verification against exact backend specifications.
-
-First, AI suffered from specification hallucinations and REST convention assumptions. Across the 114 AI-generated cases, human review flagged 7 INVALID (6.1%) and 20 INCOMPLETE (17.5%) cases. Notable hallucinations included inventing a UI-implied `confirmPassword` field (`TC_FR03_014`), a nonexistent `DELETE /api/cart/1` route (`TC_FR07_019`), and a fabricated `PUT /api/admin/coupons/:id` endpoint (`TC_FR17_018`). AI also misclassified `POST /api/reset-password` as requiring JWT auth (`TC_FR03_031`), assumed strict HTTP `201` on coupon creation instead of `200`, and referenced cross-feature endpoints without setup preconditions (`TC_FR07_020`, `TC_FR17_022`). Furthermore, 20 incomplete cases lacked post-action state verification (`GET /api/cart` or `GET /api/coupons`) or stack-trace leak assertions.
-
-Second, AI exhibited blind spots on chained security flaws and non-trivial domain boundaries, necessitating 18 manual test cases (6 per API). AI missed exploiting public `resetToken` exposure on `admin@eshop.com` (`BUG-FR03-01`), chained plaintext password verification via `GET /api/users/me` (`BUG-FR03-02`), cross-FR cart price tampering persisting `total_amount: 1` into `GET /api/orders/:id` (`BUG-FR07-01`), Stored XSS across `POST -> GET` (`BUG-FR07-02`, `BUG-FR17-03`), JavaScript truthy coercion (`quantity: true`), impossible calendar dates (`2025-02-30`), and combined JWT-plus-body role escalation (`TC_FR17_044`). Overall, AI excels at breadth, while human auditing remains essential for contract accuracy and adversarial security depth.
-
----
-
-## Part 2: AI Audit Report (Interaction Log)
+## Interaction Log (16 Recorded Sessions)
 
 ### Interaction #1 — Stage 1: Agent Skill Design & Pseudocode
-
 - **AI Tool:** Antigravity AI Assistant
 - **Date & Time:** 2026-12-04 15:25 (+07:00)
 - **Task / Pass:** Design `eshop-api-test-generator` SKILL.md, step prompt templates, and Python/Markdown pseudocode
@@ -36,7 +26,6 @@ Second, AI exhibited blind spots on chained security flaws and non-trivial domai
 ---
 
 ### Interaction #2 — FR-03 Pass 0: Spec Extraction
-
 - **AI Tool:** Antigravity AI Assistant (executing `eshop-api-test-generator`)
 - **Date & Time:** 2026-12-04 16:35 (+07:00)
 - **Task / Pass:** FR-03 Pass 0 — Spec Extraction
@@ -49,7 +38,6 @@ Second, AI exhibited blind spots on chained security flaws and non-trivial domai
 ---
 
 ### Interaction #3 — FR-03 Pass 1: Domain Partitions (EP & BVA)
-
 - **AI Tool:** Antigravity AI Assistant (executing `eshop-api-test-generator`)
 - **Date & Time:** 2026-12-04 16:36 (+07:00)
 - **Task / Pass:** FR-03 Pass 1 — Domain Partitions (`>= 12` TCs)
@@ -62,7 +50,6 @@ Second, AI exhibited blind spots on chained security flaws and non-trivial domai
 ---
 
 ### Interaction #4 — FR-03 Pass 2: State Transitions
-
 - **AI Tool:** Antigravity AI Assistant (executing `eshop-api-test-generator`)
 - **Date & Time:** 2026-12-04 16:37 (+07:00)
 - **Task / Pass:** FR-03 Pass 2 — State Transitions (`>= 7` TCs)
@@ -75,7 +62,6 @@ Second, AI exhibited blind spots on chained security flaws and non-trivial domai
 ---
 
 ### Interaction #5 — FR-03 Pass 3: Security Testing (`SEC-01`–`SEC-07`)
-
 - **AI Tool:** Antigravity AI Assistant (executing `eshop-api-test-generator`)
 - **Date & Time:** 2026-12-04 16:38 (+07:00)
 - **Task / Pass:** FR-03 Pass 3 — Security Testing (`>= 10` TCs)
@@ -88,7 +74,6 @@ Second, AI exhibited blind spots on chained security flaws and non-trivial domai
 ---
 
 ### Interaction #6 — FR-03 Pass 4: Schema Validation
-
 - **AI Tool:** Antigravity AI Assistant (executing `eshop-api-test-generator`)
 - **Date & Time:** 2026-12-04 16:39 (+07:00)
 - **Task / Pass:** FR-03 Pass 4 — Schema Validation (`>= 6` TCs)
@@ -101,7 +86,6 @@ Second, AI exhibited blind spots on chained security flaws and non-trivial domai
 ---
 
 ### Interaction #7 — FR-07 Pass 0: Spec Extraction
-
 - **AI Tool:** Antigravity AI Assistant (executing `eshop-api-test-generator`)
 - **Date & Time:** 2026-12-04 20:59 (+07:00)
 - **Task / Pass:** FR-07 Pass 0 — Spec Extraction
@@ -114,7 +98,6 @@ Second, AI exhibited blind spots on chained security flaws and non-trivial domai
 ---
 
 ### Interaction #8 — FR-07 Pass 1: Domain Partitions (EP & BVA)
-
 - **AI Tool:** Antigravity AI Assistant (executing `eshop-api-test-generator`)
 - **Date & Time:** 2026-12-04 21:00 (+07:00)
 - **Task / Pass:** FR-07 Pass 1 — Domain Partitions (`>= 12` TCs)
@@ -127,7 +110,6 @@ Second, AI exhibited blind spots on chained security flaws and non-trivial domai
 ---
 
 ### Interaction #9 — FR-07 Pass 2: State Transitions
-
 - **AI Tool:** Antigravity AI Assistant (executing `eshop-api-test-generator`)
 - **Date & Time:** 2026-12-04 21:01 (+07:00)
 - **Task / Pass:** FR-07 Pass 2 — State Transitions (`>= 7` TCs)
@@ -140,7 +122,6 @@ Second, AI exhibited blind spots on chained security flaws and non-trivial domai
 ---
 
 ### Interaction #10 — FR-07 Pass 3: Security Testing (`SEC-01`–`SEC-07`)
-
 - **AI Tool:** Antigravity AI Assistant (executing `eshop-api-test-generator`)
 - **Date & Time:** 2026-12-04 21:02 (+07:00)
 - **Task / Pass:** FR-07 Pass 3 — Security Testing (`>= 10` TCs)
@@ -153,7 +134,6 @@ Second, AI exhibited blind spots on chained security flaws and non-trivial domai
 ---
 
 ### Interaction #11 — FR-07 Pass 4: Schema Validation
-
 - **AI Tool:** Antigravity AI Assistant (executing `eshop-api-test-generator`)
 - **Date & Time:** 2026-12-04 21:03 (+07:00)
 - **Task / Pass:** FR-07 Pass 4 — Schema Validation (`>= 6` TCs)
@@ -166,7 +146,6 @@ Second, AI exhibited blind spots on chained security flaws and non-trivial domai
 ---
 
 ### Interaction #12 — FR-17 Pass 0: Spec Extraction
-
 - **AI Tool:** Antigravity AI Assistant (executing `eshop-api-test-generator`)
 - **Date & Time:** 2026-12-04 21:36 (+07:00)
 - **Task / Pass:** FR-17 Pass 0 — Spec Extraction
@@ -179,7 +158,6 @@ Second, AI exhibited blind spots on chained security flaws and non-trivial domai
 ---
 
 ### Interaction #13 — FR-17 Pass 1: Domain Partitions (EP & BVA)
-
 - **AI Tool:** Antigravity AI Assistant (executing `eshop-api-test-generator`)
 - **Date & Time:** 2026-12-04 21:36 (+07:00)
 - **Task / Pass:** FR-17 Pass 1 — Domain Partitions (`>= 12` TCs)
@@ -192,7 +170,6 @@ Second, AI exhibited blind spots on chained security flaws and non-trivial domai
 ---
 
 ### Interaction #14 — FR-17 Pass 2: State Transitions
-
 - **AI Tool:** Antigravity AI Assistant (executing `eshop-api-test-generator`)
 - **Date & Time:** 2026-12-04 21:36 (+07:00)
 - **Task / Pass:** FR-17 Pass 2 — State Transitions (`>= 7` TCs)
@@ -205,7 +182,6 @@ Second, AI exhibited blind spots on chained security flaws and non-trivial domai
 ---
 
 ### Interaction #15 — FR-17 Pass 3: Security Testing (`SEC-01`–`SEC-07`)
-
 - **AI Tool:** Antigravity AI Assistant (executing `eshop-api-test-generator`)
 - **Date & Time:** 2026-12-04 21:36 (+07:00)
 - **Task / Pass:** FR-17 Pass 3 — Security Testing (`>= 10` TCs)
@@ -218,7 +194,6 @@ Second, AI exhibited blind spots on chained security flaws and non-trivial domai
 ---
 
 ### Interaction #16 — FR-17 Pass 4: Schema Validation
-
 - **AI Tool:** Antigravity AI Assistant (executing `eshop-api-test-generator`)
 - **Date & Time:** 2026-12-04 21:36 (+07:00)
 - **Task / Pass:** FR-17 Pass 4 — Schema Validation (`>= 6` TCs)

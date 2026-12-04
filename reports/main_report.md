@@ -10,11 +10,11 @@
 
 ## 1. Selected APIs & Test Scope (1 per Pool A/B/C)
 
-| Pool | FR ID | Feature Name | Endpoints (`api_specification.md`) | Focus Areas |
-| :--- | :--- | :--- | :--- | :--- |
-| **Pool A** | **FR-03** | Forgot Password & Reset Password | `POST /api/forgot-password`<br>`POST /api/reset-password` | Domain partitions (`email`, `resetToken`, `newPassword`), 2-step OTP lifecycle, OTP leak / brute-force / plaintext password (`SEC-01`, `SEC-07`) |
-| **Pool B** | **FR-07** | Shopping Cart | `GET /api/cart`<br>`POST /api/cart` | Domain partitions (`id`, `name`, `price`, `quantity`), quantity merge & post-checkout reset, client-side price tampering (`SEC-06`), Stored XSS (`SEC-04`), JWT isolation (`SEC-02`) |
-| **Pool C** | **FR-17** | Coupon Management | `GET /api/coupons`<br>`POST /api/admin/coupons`<br>`DELETE /api/admin/coupons/:id` | Domain partitions across 6 coupon fields (`code`, `type`, `discount_value`, `min_order_amount`, `expired_at`, `max_uses_per_user`), Admin RBAC escalation (`SEC-03`), CRUD cleanup state, Stored XSS (`SEC-04`) |
+| Pool       | FR ID     | Feature Name                     | Endpoints (`api_specification.md`)                                                 | Focus Areas                                                                                                                                                                                                     |
+| :--------- | :-------- | :------------------------------- | :--------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Pool A** | **FR-03** | Forgot Password & Reset Password | `POST /api/forgot-password`<br>`POST /api/reset-password`                          | Domain partitions (`email`, `resetToken`, `newPassword`), 2-step OTP lifecycle, OTP leak / brute-force / plaintext password (`SEC-01`, `SEC-07`)                                                                |
+| **Pool B** | **FR-07** | Shopping Cart                    | `GET /api/cart`<br>`POST /api/cart`                                                | Domain partitions (`id`, `name`, `price`, `quantity`), quantity merge & post-checkout reset, client-side price tampering (`SEC-06`), Stored XSS (`SEC-04`), JWT isolation (`SEC-02`)                            |
+| **Pool C** | **FR-17** | Coupon Management                | `GET /api/coupons`<br>`POST /api/admin/coupons`<br>`DELETE /api/admin/coupons/:id` | Domain partitions across 6 coupon fields (`code`, `type`, `discount_value`, `min_order_amount`, `expired_at`, `max_uses_per_user`), Admin RBAC escalation (`SEC-03`), CRUD cleanup state, Stored XSS (`SEC-04`) |
 
 ---
 
@@ -42,12 +42,12 @@
 
 Toàn bộ dữ liệu chi tiết từng test case được tổng hợp tại file Excel [`test-cases/EShop_HW06_Test_Cases.xlsx`](../test-cases/EShop_HW06_Test_Cases.xlsx) (4 sheets: `Test_Summary`, `FR-03`, `FR-07`, `FR-17`).
 
-| API | AI Generated | Audit `VALID` | Audit `INCOMPLETE` (Fixed) | Audit `INVALID` (Fixed) | Manual Added | Total TCs Executed | TCs Passed | TCs Failed | Main Newman Assertions (Pass / Fail) | Data-Driven CSV Iterations (Pass / Fail) | Real Bugs Reported |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **FR-03** | 38 | 27 | 8 | 3 | 6 | **44** | 27 | 17 | 61 (**44** / **17**) | 6 (**0** / **6**) | **7** (`#1`–`#7`) |
-| **FR-07** | 38 | 30 | 6 | 2 | 6 | **44** | 19 | 25 | 59 (**33** / **26**) | 8 (**1** / **7**) | **5** (`#8`–`#12`) |
-| **FR-17** | 38 | 30 | 6 | 2 | 6 | **44** | 19 | 25 | 53 (**28** / **25**) | 8 (**1** / **7**) | **5** (`#13`–`#17`) |
-| **TOTAL** | **114** | **87** | **20** | **7** | **18** | **132** | **65** | **67** | **173 (105 / 68)** | **22 (2 / 20)** | **17 Issues** |
+| API       | AI Generated | Audit `VALID` | Audit `INCOMPLETE` (Fixed) | Audit `INVALID` (Fixed) | Manual Added | Total TCs Executed | TCs Passed | TCs Failed | Main Newman Assertions (Pass / Fail) | Data-Driven CSV Iterations (Pass / Fail) | Real Bugs Reported  |
+| :-------- | :----------: | :-----------: | :------------------------: | :---------------------: | :----------: | :----------------: | :--------: | :--------: | :----------------------------------: | :--------------------------------------: | :-----------------: |
+| **FR-03** |      38      |      27       |             8              |            3            |      6       |       **44**       |     27     |     17     |         61 (**44** / **17**)         |            6 (**0** / **6**)             |  **7** (`#1`–`#7`)  |
+| **FR-07** |      38      |      30       |             6              |            2            |      6       |       **44**       |     19     |     25     |         59 (**33** / **26**)         |            8 (**1** / **7**)             | **5** (`#8`–`#12`)  |
+| **FR-17** |      38      |      30       |             6              |            2            |      6       |       **44**       |     19     |     25     |         53 (**28** / **25**)         |            8 (**1** / **7**)             | **5** (`#13`–`#17`) |
+| **TOTAL** |   **114**    |    **87**     |           **20**           |          **7**          |    **18**    |      **132**       |   **65**   |   **67**   |          **173 (105 / 68)**          |             **22 (2 / 20)**              |    **17 Issues**    |
 
 - **Báo cáo chi tiết từng API:**
   - API 1 (`FR-03`): [`reports/fr03_report.md`](fr03_report.md) | [`fr03_newman_report.html`](newman/fr03_newman_report.html) | [`fr03_datadriven_report.html`](newman/fr03_datadriven_report.html)
@@ -88,30 +88,31 @@ Toàn bộ dữ liệu chi tiết từng test case được tổng hợp tại f
 
 Mỗi lỗi đều có mô tả tái hiện, bằng chứng request/response và issue công khai tại [`hoangphi117/HW06/issues`](https://github.com/hoangphi117/HW06/issues) (chi tiết tại [`reports/bug_report.md`](bug_report.md)):
 
-| Bug ID | API | Severity | Summary | Discovery Source | GitHub Issue |
-| :--- | :---: | :---: | :--- | :--- | :---: |
-| **BUG-FR03-01** | FR-03 | Critical | `POST /api/forgot-password` trả thẳng `resetToken` công khai (kể cả `admin@eshop.com`) | AI + Manual | [#1](https://github.com/hoangphi117/HW06/issues/1) |
-| **BUG-FR03-02** | FR-03 | Critical | `GET /api/users/me` trả về plaintext password sau reset | **Manual (`TC_FR03_044`)** | [#2](https://github.com/hoangphi117/HW06/issues/2) |
-| **BUG-FR03-03** | FR-03 | High | OTP chỉ có 4 chữ số thay vì 6 chữ số | AI-Generated | [#3](https://github.com/hoangphi117/HW06/issues/3) |
-| **BUG-FR03-04** | FR-03 | High | Thiếu rate-limit / khóa OTP khi brute-force sai liên tiếp | AI (Audited) | [#4](https://github.com/hoangphi117/HW06/issues/4) |
-| **BUG-FR03-05** | FR-03 | Medium | Chấp nhận mật khẩu yếu 7 ký tự (`200 OK`) | AI-Generated | [#5](https://github.com/hoangphi117/HW06/issues/5) |
-| **BUG-FR03-06** | FR-03 | Medium | Lộ Express HTML stack trace (`SyntaxError` / `node_modules`) khi JSON lỗi | AI (Audited) | [#6](https://github.com/hoangphi117/HW06/issues/6) |
-| **BUG-FR03-07** | FR-03 | Medium | Thiếu input validation (`""`, `null`, `{}`) trả `404` & lộ Email Enumeration | AI + Manual | [#7](https://github.com/hoangphi117/HW06/issues/7) |
-| **BUG-FR07-01** | FR-07 | Critical | Tin tưởng `price: 1` từ client & cho `POST /api/checkout` ghi `total_amount: 1` | **Manual (`TC_FR07_039–041`)** | [#8](https://github.com/hoangphi117/HW06/issues/8) |
-| **BUG-FR07-02** | FR-07 | High | Stored XSS `<img src=x onerror=alert(1)>` trong `name` (`POST -> GET /api/cart`) | **Manual (`TC_FR07_044`)** | [#9](https://github.com/hoangphi117/HW06/issues/9) |
-| **BUG-FR07-03** | FR-07 | High | Thêm trùng product `id` tạo nhiều dòng trùng thay vì gộp `quantity` | AI (Audited) | [#10](https://github.com/hoangphi117/HW06/issues/10) |
-| **BUG-FR07-04** | FR-07 | High | Giỏ hàng không được làm rỗng sau `POST /api/checkout` thành công | AI (Audited) | [#11](https://github.com/hoangphi117/HW06/issues/11) |
-| **BUG-FR07-05** | FR-07 | Medium | Thiếu validation `POST /api/cart` (`quantity=0/-3/1.5/true/null`, `price=-10000`, `id=999999`) | AI + Manual | [#12](https://github.com/hoangphi117/HW06/issues/12) |
-| **BUG-FR17-01** | FR-17 | Critical | Broken Access Control: user thường gọi được cả `GET/POST/DELETE` coupon (`200 OK`) | AI + Manual | [#13](https://github.com/hoangphi117/HW06/issues/13) |
-| **BUG-FR17-02** | FR-17 | High | Trùng `code` gây crash `500`; `"save10 "` (hoa/thường + space) vượt check trùng (`200 OK`) | AI + Manual | [#14](https://github.com/hoangphi117/HW06/issues/14) |
-| **BUG-FR17-03** | FR-17 | High | Stored XSS `<img src=x onerror=alert(1)>` trong `code` trả về qua `GET /api/coupons` | **Manual (`TC_FR17_043`)** | [#15](https://github.com/hoangphi117/HW06/issues/15) |
-| **BUG-FR17-04** | FR-17 | Medium | `DELETE /api/admin/coupons/:id` trả `200 OK` cho ID không tồn tại / đã xóa / chuỗi `/abc` | AI (Audited) | [#16](https://github.com/hoangphi117/HW06/issues/16) |
-| **BUG-FR17-05** | FR-17 | Medium | Thiếu validation 6 trường coupon (`150%`, `min=-1`, `2020-01-01`, `2025-02-30`, `{}`) | AI + Manual | [#17](https://github.com/hoangphi117/HW06/issues/17) |
+| Bug ID          |  API  | Severity | Summary                                                                                        | Discovery Source               |                     GitHub Issue                     |
+| :-------------- | :---: | :------: | :--------------------------------------------------------------------------------------------- | :----------------------------- | :--------------------------------------------------: |
+| **BUG-FR03-01** | FR-03 | Critical | `POST /api/forgot-password` trả thẳng `resetToken` công khai (kể cả `admin@eshop.com`)         | AI + Manual                    |  [#1](https://github.com/hoangphi117/HW06/issues/1)  |
+| **BUG-FR03-02** | FR-03 | Critical | `GET /api/users/me` trả về plaintext password sau reset                                        | **Manual (`TC_FR03_044`)**     |  [#2](https://github.com/hoangphi117/HW06/issues/2)  |
+| **BUG-FR03-03** | FR-03 |   High   | OTP chỉ có 4 chữ số thay vì 6 chữ số                                                           | AI-Generated                   |  [#3](https://github.com/hoangphi117/HW06/issues/3)  |
+| **BUG-FR03-04** | FR-03 |   High   | Thiếu rate-limit / khóa OTP khi brute-force sai liên tiếp                                      | AI (Audited)                   |  [#4](https://github.com/hoangphi117/HW06/issues/4)  |
+| **BUG-FR03-05** | FR-03 |  Medium  | Chấp nhận mật khẩu yếu 7 ký tự (`200 OK`)                                                      | AI-Generated                   |  [#5](https://github.com/hoangphi117/HW06/issues/5)  |
+| **BUG-FR03-06** | FR-03 |  Medium  | Lộ Express HTML stack trace (`SyntaxError` / `node_modules`) khi JSON lỗi                      | AI (Audited)                   |  [#6](https://github.com/hoangphi117/HW06/issues/6)  |
+| **BUG-FR03-07** | FR-03 |  Medium  | Thiếu input validation (`""`, `null`, `{}`) trả `404` & lộ Email Enumeration                   | AI + Manual                    |  [#7](https://github.com/hoangphi117/HW06/issues/7)  |
+| **BUG-FR07-01** | FR-07 | Critical | Tin tưởng `price: 1` từ client & cho `POST /api/checkout` ghi `total_amount: 1`                | **Manual (`TC_FR07_039–041`)** |  [#8](https://github.com/hoangphi117/HW06/issues/8)  |
+| **BUG-FR07-02** | FR-07 |   High   | Stored XSS `<img src=x onerror=alert(1)>` trong `name` (`POST -> GET /api/cart`)               | **Manual (`TC_FR07_044`)**     |  [#9](https://github.com/hoangphi117/HW06/issues/9)  |
+| **BUG-FR07-03** | FR-07 |   High   | Thêm trùng product `id` tạo nhiều dòng trùng thay vì gộp `quantity`                            | AI (Audited)                   | [#10](https://github.com/hoangphi117/HW06/issues/10) |
+| **BUG-FR07-04** | FR-07 |   High   | Giỏ hàng không được làm rỗng sau `POST /api/checkout` thành công                               | AI (Audited)                   | [#11](https://github.com/hoangphi117/HW06/issues/11) |
+| **BUG-FR07-05** | FR-07 |  Medium  | Thiếu validation `POST /api/cart` (`quantity=0/-3/1.5/true/null`, `price=-10000`, `id=999999`) | AI + Manual                    | [#12](https://github.com/hoangphi117/HW06/issues/12) |
+| **BUG-FR17-01** | FR-17 | Critical | Broken Access Control: user thường gọi được cả `GET/POST/DELETE` coupon (`200 OK`)             | AI + Manual                    | [#13](https://github.com/hoangphi117/HW06/issues/13) |
+| **BUG-FR17-02** | FR-17 |   High   | Trùng `code` gây crash `500`; `"save10 "` (hoa/thường + space) vượt check trùng (`200 OK`)     | AI + Manual                    | [#14](https://github.com/hoangphi117/HW06/issues/14) |
+| **BUG-FR17-03** | FR-17 |   High   | Stored XSS `<img src=x onerror=alert(1)>` trong `code` trả về qua `GET /api/coupons`           | **Manual (`TC_FR17_043`)**     | [#15](https://github.com/hoangphi117/HW06/issues/15) |
+| **BUG-FR17-04** | FR-17 |  Medium  | `DELETE /api/admin/coupons/:id` trả `200 OK` cho ID không tồn tại / đã xóa / chuỗi `/abc`      | AI (Audited)                   | [#16](https://github.com/hoangphi117/HW06/issues/16) |
+| **BUG-FR17-05** | FR-17 |  Medium  | Thiếu validation 6 trường coupon (`150%`, `min=-1`, `2020-01-01`, `2025-02-30`, `{}`)          | AI + Manual                    | [#17](https://github.com/hoangphi117/HW06/issues/17) |
 
 ---
 
 ## 7. AI Critique & AI Audit Summary
 
-- **Báo cáo đầy đủ:** [`reports/ai_critique_audit.md`](ai_critique_audit.md) & [`reports/ai_critique_audit.pdf`](ai_critique_audit.pdf)
-- **Tuyên bố sử dụng AI bắt buộc (Section 9):** *"I use AI tools for the following tasks,"* (thiết kế cấu trúc Skill/pseudocode, trích xuất spec & sinh test case 4 pass cho 3 API, hỗ trợ scaffolding Postman/CI YAML — toàn bộ được kiểm duyệt, sửa lỗi, mở rộng thủ công và chạy kiểm chứng local trên `http://localhost:3000`).
+- **AI Critique (243 words):** [`reports/ai_critique.md`](ai_critique.md) & [`reports/ai_critique.pdf`](ai_critique.pdf)
+- **AI Audit Report (Interaction Log):** [`reports/ai_audit_report.md`](ai_audit_report.md) & [`reports/ai_audit_report.pdf`](ai_audit_report.pdf)
+- **Tuyên bố sử dụng AI bắt buộc (Section 9):** _"I use AI tools for the following tasks,"_ (thiết kế cấu trúc Skill/pseudocode, trích xuất spec & sinh test case 4 pass cho 3 API, hỗ trợ scaffolding Postman/CI YAML — toàn bộ được kiểm duyệt, sửa lỗi, mở rộng thủ công và chạy kiểm chứng local trên `http://localhost:3000`).
 - **Tóm tắt Critique (243 từ):** AI rất mạnh về tốc độ phủ rộng (114 test cases across 3 APIs), nhưng mắc **7 lỗi sai nghiêm trọng (6.1% `INVALID`)** do ảo giác endpoint/field (`confirmPassword`, `DELETE /api/cart/1`, `PUT /api/admin/coupons/:id`, `POST /api/apply-coupon` không auth) và **20 ca thiếu xác minh (17.5% `INCOMPLETE`)**. Ngoài ra, nhiều lỗi nghiêm trọng nhất (`BUG-FR03-01`, `BUG-FR03-02`, `BUG-FR07-01`, `BUG-FR07-02`, `BUG-FR17-03`) chỉ được phát hiện nhờ **18 test cases mở rộng thủ công** chuỗi nhiều endpoint và kiểm tra bảo mật thực chiến.

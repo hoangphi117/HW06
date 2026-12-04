@@ -8,7 +8,7 @@ Thư mục này chứa thiết kế và hiện thực của **AI-driven API Test
 - [`eshop-api-test-generator/references/step-prompts.md`](eshop-api-test-generator/references/step-prompts.md): Bộ prompt theo từng bước (`Spec Extraction` $\rightarrow$ `Domain Partitions` $\rightarrow$ `State Transitions` $\rightarrow$ `Security SEC-01..07` $\rightarrow$ `Schema Validation`).
 - [`eshop-api-test-generator/references/ai-audit-template.md`](eshop-api-test-generator/references/ai-audit-template.md): Template chuẩn Mục 9 để ghi nhận mọi lần tương tác AI.
 - [`pseudocode.md`](pseudocode.md) & [`pseudocode.py`](pseudocode.py): Mã giả chi tiết cho kiến trúc generator.
-- `diagram.png` *(Bạn tự vẽ — xem hướng dẫn bên dưới)*.
+- `diagram.png` _(Bạn tự vẽ — xem hướng dẫn bên dưới)_.
 
 ---
 
@@ -16,10 +16,11 @@ Thư mục này chứa thiết kế và hiện thực của **AI-driven API Test
 
 > [!CAUTION]
 > Theo **Mục 7** và **Mục 11 (Anti-AI-Cheat Constraints)** trong đề bài:
-> *"The AI test-generator diagram, which must be self-drawn — designed by you, not generated directly by an AI."*
+> _"The AI test-generator diagram, which must be self-drawn — designed by you, not generated directly by an AI."_
 > Bạn **tuyệt đối không** dùng AI sinh trực tiếp hình ảnh hay file sơ đồ. Hãy tự mở **Draw.io (diagrams.net)** hoặc **Excalidraw** và tự vẽ theo cấu trúc khớp với `pseudocode.md` dưới đây, sau đó export thành `agent-skill/diagram.png`.
 
 ### Các khối & luồng gợi ý để bạn tự vẽ:
+
 1. **Khối Input (bên trái / trên cùng):**
    - `api_specification.md` + `FR-XX` (`FR-03`, `FR-07`, `FR-17`) + `SEC-01..SEC-07` + `StudentID`
 2. **Module 1 — Spec Extractor:**
@@ -29,7 +30,7 @@ Thư mục này chứa thiết kế và hiện thực của **AI-driven API Test
    - **Pass 2:** State Transitions (Valid, Out-of-order, Terminal, $\ge 7$ TCs)
    - **Pass 3:** Security (`SEC-01..07`, IDOR, RBAC, SQLi/XSS, $\ge 10$ TCs)
    - **Pass 4:** Schema Validation (Status, JSON shape, No secret leak, $\ge 6$ TCs)
-   - *(Mỗi Pass đều có mũi tên nối ra **AI Audit Log** để lưu Tool + Timestamp + Prompt + Output)*
+   - _(Mỗi Pass đều có mũi tên nối ra **AI Audit Log** để lưu Tool + Timestamp + Prompt + Output)_
 4. **Decision Gate (Hình thoi):**
    - `Deduplicate & Unique TCs >= 35?`
    - Nhánh **No** $\rightarrow$ quay lại `Gap Expansion Prompt` bổ sung boundary/negative cases.
@@ -48,5 +49,5 @@ Thư mục này chứa thiết kế và hiện thực của **AI-driven API Test
 1. Chọn 1 FR cần kiểm thử (`FR-03` $\rightarrow$ `FR-07` $\rightarrow$ `FR-17`).
 2. Trích xuất phần spec tương ứng từ `api_specification.md` và `README.md` của `eshop-sut`.
 3. Chạy lần lượt **Pass 0 $\rightarrow$ Pass 1 $\rightarrow$ Pass 2 $\rightarrow$ Pass 3 $\rightarrow$ Pass 4** theo `references/step-prompts.md`.
-4. Sau mỗi Pass, ghi ngay log vào file `reports/ai_critique_audit.md` theo mẫu `references/ai-audit-template.md` và tạo **Git commit** riêng cho từng bước.
-5. *(Khuyến khích)* Quay màn hình thao tác chạy Agent Skill sinh test cho `FR-03`, upload YouTube (Unlisted/Public) để chèn link demo vào báo cáo (Mục 7).
+4. Sau mỗi Pass, ghi ngay log vào file `reports/ai_audit_report.md` theo mẫu `references/ai-audit-template.md` và tạo **Git commit** riêng cho từng bước.
+5. _(Khuyến khích)_ Quay màn hình thao tác chạy Agent Skill sinh test cho `FR-03`, upload YouTube (Unlisted/Public) để chèn link demo vào báo cáo (Mục 7).

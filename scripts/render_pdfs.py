@@ -18,7 +18,6 @@ def inline_md(text: str, base_dir: Path) -> str:
         tokens.append(html_str)
         return f"@@MDTOK_{idx}@@"
 
-    # Images ![alt](src)
     def repl_img(m: re.Match) -> str:
         alt = html.escape(m.group(1))
         src = m.group(2).strip()
@@ -32,14 +31,12 @@ def inline_md(text: str, base_dir: Path) -> str:
 
     text = re.sub(r"!\[([^\]]*)\]\(([^)]+)\)", repl_img, text)
 
-    # Inline code
     text = re.sub(
         r"`([^`]+)`",
         lambda m: stash(f"<code>{html.escape(m.group(1))}</code>"),
         text,
     )
 
-    # Links [label](url)
     def repl_link(m: re.Match) -> str:
         lbl = m.group(1)
         url = m.group(2).strip()
@@ -47,7 +44,6 @@ def inline_md(text: str, base_dir: Path) -> str:
 
     text = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", repl_link, text)
 
-    # Autolinks <https://...>
     text = re.sub(
         r"<(https?://[^>]+)>",
         lambda m: stash(
@@ -57,7 +53,6 @@ def inline_md(text: str, base_dir: Path) -> str:
     )
 
     text = html.escape(text)
-    # Clean LaTeX inline symbols
     text = (
         text.replace("$\\ge 35$", "&ge; 35")
         .replace("$\\ge 12$", "&ge; 12")
@@ -73,7 +68,6 @@ def inline_md(text: str, base_dir: Path) -> str:
     text = re.sub(r"\*([^*]+)\*", r"<em>\1</em>", text)
     text = text.replace("&lt;br&gt;", "<br/>")
 
-    # Resolve nested tokens in reverse order (and restore any escaped inner tokens cleanly)
     for idx in reversed(range(len(tokens))):
         text = text.replace(f"@@MDTOK_{idx}@@", tokens[idx])
     return text
@@ -273,7 +267,6 @@ def render_pdf(md_path: Path, pdf_path: Path) -> None:
 
 
 if __name__ == "__main__":
-    render_pdf(
-        Path("reports/ai_critique_audit.md"), Path("reports/ai_critique_audit.pdf")
-    )
+    render_pdf(Path("reports/ai_critique.md"), Path("reports/ai_critique.pdf"))
+    render_pdf(Path("reports/ai_audit_report.md"), Path("reports/ai_audit_report.pdf"))
     render_pdf(Path("reports/main_report.md"), Path("reports/main_report.pdf"))
