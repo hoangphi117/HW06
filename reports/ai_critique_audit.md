@@ -86,3 +86,67 @@
 - **AI Output:**
   > Generated 6 test cases (`TC_FR03_033` – `TC_FR03_038`) bringing the AI-generated draft total to 38 test cases (`>= 35` threshold met).
 - **Human Review Action:** Saved with `Audit_Status = PENDING_AUDIT` for Step 2 Audit.
+
+---
+
+### Interaction #7 — FR-07 Pass 0: Spec Extraction
+- **AI Tool:** Antigravity AI Assistant (executing eshop-api-test-generator)
+- **Date & Time:** 2026-12-04 20:59 (+07:00)
+- **Task / Pass:** FR-07 Pass 0 — Spec Extraction
+- **Prompt:**
+  > Role: Senior QA Engineer. Task: Extract a structured API contract for FR-07 (Shopping Cart) from the EShop pi_specification.md (Section 4.1–4.2) and README.md excerpt. Do NOT generate test cases yet. Output: Endpoints, Input Parameters, State & Business Rules, Expected Response Shapes.
+- **AI Output:**
+  > Extracted authenticated endpoints GET /api/cart and POST /api/cart (Authorization: Bearer <token>), JSON body parameters (id, 
+ame, price, quantity), cart accumulation rules (same product merges quantity), positive integer quantity (>= 1), and security rules (SEC-02, SEC-04, SEC-05, SEC-06).
+- **Human Review Action:** Confirmed GET /api/cart and POST /api/cart in pi_specification.md; flagged potential hallucination risk where UI README mentions deleting cart items while pi_specification.md defines no DELETE /api/cart/:id route.
+
+---
+
+### Interaction #8 — FR-07 Pass 1: Domain Partitions (EP & BVA)
+- **AI Tool:** Antigravity AI Assistant (executing eshop-api-test-generator)
+- **Date & Time:** 2026-12-04 21:00 (+07:00)
+- **Task / Pass:** FR-07 Pass 1 — Domain Partitions (>= 12 TCs)
+- **Prompt:**
+  > Using the extracted contract for FR-07 (GET /api/cart, POST /api/cart), design API test cases strictly using Equivalence Partitioning (EP) and Boundary Value Analysis (BVA) for EVERY parameter (id, 
+ame, price, quantity). Include valid partitions, <= 0 boundaries, decimal quantities, missing/null/empty fields, and wrong types. Target: at least 12 distinct test cases.
+- **AI Output:**
+  > Generated 14 test cases (TC_FR07_001 – TC_FR07_014) covering valid add-to-cart, quantity = 1 (min), quantity = 0 (min-1), quantity = -1, quantity = 1.5 (float), price = 0, price = -10000, non-existent product id, missing fields, null values, and wrong types.
+- **Human Review Action:** Saved with Audit_Status = PENDING_AUDIT in 	est-cases/fr07_test_cases.csv for Step 2 Audit.
+
+---
+
+### Interaction #9 — FR-07 Pass 2: State Transitions
+- **AI Tool:** Antigravity AI Assistant (executing eshop-api-test-generator)
+- **Date & Time:** 2026-12-04 21:01 (+07:00)
+- **Task / Pass:** FR-07 Pass 2 — State Transitions (>= 7 TCs)
+- **Prompt:**
+  > Now focus ONLY on State Transitions and Lifecycle Rules for FR-07 (GET /api/cart, POST /api/cart). Cover initial empty cart, empty -> populated, adding duplicate product IDs (quantity merge), adding distinct product IDs, removing item, and post-checkout cart clearance. Target: at least 7 distinct test cases.
+- **AI Output:**
+  > Generated 8 test cases (TC_FR07_015 – TC_FR07_022) covering empty cart state, first add, duplicate product quantity merge, multiple items, item removal, and post-checkout empty state.
+- **Human Review Action:** Saved with Audit_Status = PENDING_AUDIT for Step 2 Audit.
+
+---
+
+### Interaction #10 — FR-07 Pass 3: Security Testing (SEC-01–SEC-07)
+- **AI Tool:** Antigravity AI Assistant (executing eshop-api-test-generator)
+- **Date & Time:** 2026-12-04 21:02 (+07:00)
+- **Task / Pass:** FR-07 Pass 3 — Security Testing (>= 10 TCs)
+- **Prompt:**
+  > Now focus ONLY on API Security Testing for FR-07 mapped to EShop security requirements SEC-01..SEC-07 (missing/invalid/expired JWT, cross-user cart isolation/IDOR, client-side price tampering, SQLi in id/name, XSS in name, mass assignment of user_id). Design at least 10 security test cases.
+- **AI Output:**
+  > Generated 10 test cases (TC_FR07_023 – TC_FR07_032) covering missing/malformed/expired JWT on GET and POST, cross-user cart isolation, price tampering (price: 1 or price: -50000), user_id injection, SQLi, and XSS payload in product 
+ame.
+- **Human Review Action:** Saved with Audit_Status = PENDING_AUDIT for Step 2 Audit.
+
+---
+
+### Interaction #11 — FR-07 Pass 4: Schema Validation
+- **AI Tool:** Antigravity AI Assistant (executing eshop-api-test-generator)
+- **Date & Time:** 2026-12-04 21:03 (+07:00)
+- **Task / Pass:** FR-07 Pass 4 — Schema Validation (>= 6 TCs)
+- **Prompt:**
+  > Now focus ONLY on Response Schema & Contract Validation for FR-07 (GET /api/cart, POST /api/cart). Design at least 6 test cases verifying Content-Type pplication/json, array/item property types (id, 
+ame, price, quantity), error response shapes on 400/401, and absence of sensitive fields.
+- **AI Output:**
+  > Generated 6 test cases (TC_FR07_033 – TC_FR07_038), reaching 38 AI-generated test cases (>= 35 threshold met).
+- **Human Review Action:** Saved with Audit_Status = PENDING_AUDIT for Step 2 Audit.
