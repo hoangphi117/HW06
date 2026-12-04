@@ -1,3 +1,36 @@
+commit c7e014fa245c82e246718bc125be47042197bab7
+Author: hoangphi117 <nghphi1206@gmail.com>
+Date:   Fri Dec 4 22:38:42 2026 +0700
+
+    docs(stage6): embed Postman Console and CI/CD screenshots and finalize reports
+
+ reports/ai_audit_report.pdf | Bin 426539 -> 426562 bytes
+ reports/ai_critique.pdf     | Bin 107105 -> 107957 bytes
+ reports/bug_report.md       |   4 ++--
+ reports/cicd_report.md      |  42 ++++++++++++++++++++++--------------------
+ reports/main_report.md      |   4 ++++
+ reports/main_report.pdf     | Bin 466795 -> 672298 bytes
+ 6 files changed, 28 insertions(+), 22 deletions(-)
+
+commit 5eb831c69fc245727247de441cfa5306bb497d3d
+Author: hoangphi117 <nghphi1206@gmail.com>
+Date:   Fri Dec 4 22:33:24 2026 +0700
+
+    chore: add ci/cd and api testing screenshots
+
+ reports/screenshots/call_api.png | Bin 0 -> 152463 bytes
+ reports/screenshots/ci_cd.png    | Bin 0 -> 166614 bytes
+ 2 files changed, 0 insertions(+), 0 deletions(-)
+
+commit 26f60145b6d4832141ec4ecedd100ab2238c234a
+Author: hoangphi117 <nghphi1206@gmail.com>
+Date:   Fri Dec 4 22:24:44 2026 +0700
+
+    docs(stage6): update git_commit_log.txt after splitting AI reports
+
+ git_commit_log.txt | 27 +++++++++++++++++++++++++++
+ 1 file changed, 27 insertions(+)
+
 commit a72fe988f8ba978fbaf402808660ef37e297308c
 Author: hoangphi117 <nghphi1206@gmail.com>
 Date:   Fri Dec 4 22:24:43 2026 +0700
