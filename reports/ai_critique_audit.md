@@ -94,11 +94,11 @@
 - **Date & Time:** 2026-12-04 20:59 (+07:00)
 - **Task / Pass:** FR-07 Pass 0 — Spec Extraction
 - **Prompt:**
-  > Role: Senior QA Engineer. Task: Extract a structured API contract for FR-07 (Shopping Cart) from the EShop pi_specification.md (Section 4.1–4.2) and README.md excerpt. Do NOT generate test cases yet. Output: Endpoints, Input Parameters, State & Business Rules, Expected Response Shapes.
+  > Role: Senior QA Engineer. Task: Extract a structured API contract for FR-07 (Shopping Cart) from the EShop api_specification.md (Section 4.1–4.2) and README.md excerpt. Do NOT generate test cases yet. Output: Endpoints, Input Parameters, State & Business Rules, Expected Response Shapes.
 - **AI Output:**
   > Extracted authenticated endpoints GET /api/cart and POST /api/cart (Authorization: Bearer <token>), JSON body parameters (id, 
 ame, price, quantity), cart accumulation rules (same product merges quantity), positive integer quantity (>= 1), and security rules (SEC-02, SEC-04, SEC-05, SEC-06).
-- **Human Review Action:** Confirmed GET /api/cart and POST /api/cart in pi_specification.md; flagged potential hallucination risk where UI README mentions deleting cart items while pi_specification.md defines no DELETE /api/cart/:id route.
+- **Human Review Action:** Confirmed GET /api/cart and POST /api/cart in api_specification.md; flagged potential hallucination risk where UI README mentions deleting cart items while api_specification.md defines no DELETE /api/cart/:id route.
 
 ---
 
@@ -134,8 +134,7 @@ ame, price, quantity). Include valid partitions, <= 0 boundaries, decimal quanti
 - **Prompt:**
   > Now focus ONLY on API Security Testing for FR-07 mapped to EShop security requirements SEC-01..SEC-07 (missing/invalid/expired JWT, cross-user cart isolation/IDOR, client-side price tampering, SQLi in id/name, XSS in name, mass assignment of user_id). Design at least 10 security test cases.
 - **AI Output:**
-  > Generated 10 test cases (TC_FR07_023 – TC_FR07_032) covering missing/malformed/expired JWT on GET and POST, cross-user cart isolation, price tampering (price: 1 or price: -50000), user_id injection, SQLi, and XSS payload in product 
-ame.
+  > Generated 10 test cases (TC_FR07_023 – TC_FR07_032) covering missing/malformed/expired JWT on GET and POST, cross-user cart isolation, price tampering (price: 1 or price: -50000), user_id injection, SQLi, and XSS payload in product name.
 - **Human Review Action:** Saved with Audit_Status = PENDING_AUDIT for Step 2 Audit.
 
 ---
@@ -145,8 +144,67 @@ ame.
 - **Date & Time:** 2026-12-04 21:03 (+07:00)
 - **Task / Pass:** FR-07 Pass 4 — Schema Validation (>= 6 TCs)
 - **Prompt:**
-  > Now focus ONLY on Response Schema & Contract Validation for FR-07 (GET /api/cart, POST /api/cart). Design at least 6 test cases verifying Content-Type pplication/json, array/item property types (id, 
+  > Now focus ONLY on Response Schema & Contract Validation for FR-07 (GET /api/cart, POST /api/cart). Design at least 6 test cases verifying Content-Type application/json, array/item property types (id, 
 ame, price, quantity), error response shapes on 400/401, and absence of sensitive fields.
 - **AI Output:**
   > Generated 6 test cases (TC_FR07_033 – TC_FR07_038), reaching 38 AI-generated test cases (>= 35 threshold met).
 - **Human Review Action:** Saved with Audit_Status = PENDING_AUDIT for Step 2 Audit.
+---
+
+### Interaction #12 — FR-17 Pass 0: Spec Extraction
+- **AI Tool:** Antigravity AI Assistant (executing `eshop-api-test-generator`)
+- **Date & Time:** 2026-12-04 21:36 (+07:00)
+- **Task / Pass:** FR-17 Pass 0 — Spec Extraction
+- **Prompt:**
+  > Role: Senior QA Engineer. Task: Extract a structured API contract for FR-17 (Coupon Management) from EShop `api_specification.md` (Sections 5.2 & 6.4) and `README.md` (`FR-12`, `FR-17`). Do NOT generate test cases yet. Output: Endpoints, Input Parameters, State & Business Rules, Expected Response Shapes.
+- **AI Output:**
+  > Extracted 3 Admin endpoints (`GET /api/coupons`, `POST /api/admin/coupons`, `DELETE /api/admin/coupons/:id`), 6 required fields (`code` unique string, `type` percent/fixed, `discount_value > 0`, `min_order_amount >= 0`, `expired_at` date, `max_uses_per_user >= 1`), Admin RBAC constraint (`FR-12` / `SEC-03`), and CRUD lifecycle states.
+- **Human Review Action:** Confirmed 3 endpoints match `api_specification.md`; noted `GET /api/coupons` has no `/admin/` prefix so RBAC enforcement (`SEC-03`) must be strictly audited.
+
+---
+
+### Interaction #13 — FR-17 Pass 1: Domain Partitions (EP & BVA)
+- **AI Tool:** Antigravity AI Assistant (executing `eshop-api-test-generator`)
+- **Date & Time:** 2026-12-04 21:36 (+07:00)
+- **Task / Pass:** FR-17 Pass 1 — Domain Partitions (`>= 12` TCs)
+- **Prompt:**
+  > Using the extracted contract for FR-17 (`GET /api/coupons`, `POST /api/admin/coupons`, `DELETE /api/admin/coupons/:id`), design API test cases strictly using Equivalence Partitioning (EP) and Boundary Value Analysis (BVA) for EVERY parameter (`code`, `type`, `discount_value`, `min_order_amount`, `expired_at`, `max_uses_per_user`, path `:id`). Target: at least 12 distinct test cases.
+- **AI Output:**
+  > Generated 14 test cases (`TC_FR17_001` – `TC_FR17_014`) covering valid `percent`/`fixed` boundaries, empty `code`, invalid `type`, `discount_value <= 0`, string `discount_value`, negative `min_order_amount`, `max_uses_per_user = 0` and `1.5`, malformed `expired_at`, empty `{}` body, `null` fields, and non-numeric DELETE `:id`.
+- **Human Review Action:** Saved with `Audit_Status = PENDING_AUDIT` in `test-cases/fr17_test_cases.csv` for Step 2 Audit.
+
+---
+
+### Interaction #14 — FR-17 Pass 2: State Transitions
+- **AI Tool:** Antigravity AI Assistant (executing `eshop-api-test-generator`)
+- **Date & Time:** 2026-12-04 21:36 (+07:00)
+- **Task / Pass:** FR-17 Pass 2 — State Transitions (`>= 7` TCs)
+- **Prompt:**
+  > Now focus ONLY on State Transitions and Lifecycle Rules for FR-17 (`GET /api/coupons`, `POST /api/admin/coupons`, `DELETE /api/admin/coupons/:id`). Cover initial list, create -> list, duplicate `code`, delete -> absent from list, double-delete, deleting non-existent ID, and coupon usability before deletion. Target: at least 7 distinct test cases.
+- **AI Output:**
+  > Generated 8 test cases (`TC_FR17_015` – `TC_FR17_022`) covering initial list, create-to-list transition, duplicate code conflict, update transition, delete-to-absent transition, double-delete (`404`), non-existent delete (`404`), and apply-coupon verification.
+- **Human Review Action:** Saved with `Audit_Status = PENDING_AUDIT`; flagged `TC_FR17_018` (`PUT /api/admin/coupons/:id`) for Step 2 verification against `api_specification.md`.
+
+---
+
+### Interaction #15 — FR-17 Pass 3: Security Testing (`SEC-01`–`SEC-07`)
+- **AI Tool:** Antigravity AI Assistant (executing `eshop-api-test-generator`)
+- **Date & Time:** 2026-12-04 21:36 (+07:00)
+- **Task / Pass:** FR-17 Pass 3 — Security Testing (`>= 10` TCs)
+- **Prompt:**
+  > Now focus ONLY on API Security Testing for FR-17 mapped to EShop security requirements SEC-01..SEC-07 (missing/forged JWT, vertical role escalation with normal user JWT across all 3 endpoints, SQLi in `code`, XSS in `code`, mass assignment of `id`). Design at least 10 security test cases.
+- **AI Output:**
+  > Generated 10 test cases (`TC_FR17_023` – `TC_FR17_032`) covering unauthenticated `401` on all 3 endpoints, role escalation `403` with normal user JWT on all 3 endpoints, forged admin JWT, SQLi, XSS, and mass assignment of `id`.
+- **Human Review Action:** Saved with `Audit_Status = PENDING_AUDIT` for Step 2 Audit.
+
+---
+
+### Interaction #16 — FR-17 Pass 4: Schema Validation
+- **AI Tool:** Antigravity AI Assistant (executing `eshop-api-test-generator`)
+- **Date & Time:** 2026-12-04 21:36 (+07:00)
+- **Task / Pass:** FR-17 Pass 4 — Schema Validation (`>= 6` TCs)
+- **Prompt:**
+  > Now focus ONLY on Response Schema & Contract Validation for FR-17. Design at least 6 test cases verifying `Content-Type: application/json`, array/object schema fields and data types, 2xx CRUD confirmation JSON shapes, 401/403 JSON errors, and absence of stack traces on 400 errors.
+- **AI Output:**
+  > Generated 6 test cases (`TC_FR17_033` – `TC_FR17_038`), bringing the AI-generated draft total to 38 test cases (`>= 35` threshold met).
+- **Human Review Action:** Saved with `Audit_Status = PENDING_AUDIT` for Step 2 Audit.
