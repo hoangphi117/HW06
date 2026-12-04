@@ -72,3 +72,20 @@ Sau khi rà soát thủ công toàn bộ 38 test case AI sinh ra đối chiếu 
 - **Data-Driven Suite (`FR-03 Data-Driven Invalid Emails` với `data_fr03.csv`):**
   - Iterations: **6** (`invalid_no_at`, `empty_email`, `missing_domain`, `whitespace_only`, `sql_injection`, `xss_payload`)
   - Assertions executed: **6** — **0 Passed**, **6 Failed** (tất cả đều trả về `404` thay vì `400 Bad Request`)
+
+---
+
+## Step 5: Bug Reporting
+
+Tổng hợp **7 lỗi thật** phát hiện từ kết quả chạy Newman (bao gồm cả lỗi nghiêm trọng **BUG-FR03-02** do test case thủ công TC_FR03_044 phát hiện mà AI bỏ sót):
+
+1. **BUG-FR03-01 (Critical — SEC-07):** POST /api/forgot-password trả thẳng esetToken trong response công khai (kể cả dmin@eshop.com) $\rightarrow$ [Issue #1](https://github.com/hoangphi117/HW06/issues/1)
+2. **BUG-FR03-02 (Critical — SEC-01):** GET /api/users/me trả về mật khẩu dạng plaintext sau khi reset password $\rightarrow$ [Issue #2](https://github.com/hoangphi117/HW06/issues/2)
+3. **BUG-FR03-03 (High — FR-03/SEC-07):** OTP chỉ có 4 chữ số thay vì 6 chữ số $\rightarrow$ [Issue #3](https://github.com/hoangphi117/HW06/issues/3)
+4. **BUG-FR03-04 (High — SEC-07):** Không có rate-limit/khóa khi brute-force OTP sai liên tiếp $\rightarrow$ [Issue #4](https://github.com/hoangphi117/HW06/issues/4)
+5. **BUG-FR03-05 (Medium — FR-01/FR-03):** Chấp nhận mật khẩu yếu 7 ký tự (200 OK) $\rightarrow$ [Issue #5](https://github.com/hoangphi117/HW06/issues/5)
+6. **BUG-FR03-06 (Medium):** POST /api/forgot-password thiếu validate input (404 thay vì 400) & lộ Email Enumeration $\rightarrow$ [Issue #7](https://github.com/hoangphi117/HW06/issues/7)
+7. **BUG-FR03-07 (Medium):** JSON sai cú pháp làm lộ Express HTML stack trace (SyntaxError / 
+ode_modules) $\rightarrow$ [Issue #6](https://github.com/hoangphi117/HW06/issues/6)
+
+Chi tiết xem tại [eports/bug_report.md](bug_report.md).
