@@ -1,6 +1,6 @@
 # Bug Report — EShop SUT (HW06 API Testing)
 
-Tài liệu tổng hợp các lỗi thật phát hiện được trong quá trình chạy Postman + Newman trên `http://localhost:3000`. Mỗi lỗi đều đã được báo cáo công khai tại trang **GitHub Issues** của repository [`hoangphi117/HW06`](https://github.com/hoangphi117/HW06/issues).
+Tài liệu tổng hợp các lỗi thật phát hiện được trong quá trình chạy Postman + Newman trên `http://localhost:3000`. Mỗi lỗi đều đã được báo cáo công khai tại trang **GitHub Issues** của repository [`hoangphi117/HW06`](https://github.com/hoangphi117/HW06/issues) kèm ảnh chụp bằng chứng request/response.
 
 ---
 
@@ -41,4 +41,4 @@ Tài liệu tổng hợp các lỗi thật phát hiện được trong quá trì
 | **BUG-FR17-05** | **Medium**   | `FR-17`                 | `POST /api/admin/coupons` thiếu validation 6 trường: trả `200 OK` cho `discount_value <= 0` hoặc `150%` (`> 100%`), `min_order_amount = -1`, `max_uses_per_user = 0 / 1.5`, `type = "cashback"`, ngày quá khứ/`2025-02-30`, `{}`. | `TC_FR17_003`–`013`, `038`, `039`–`041`, `data_fr17.csv` | AI + **Manual Extension**        | [#17](https://github.com/hoangphi117/HW06/issues/17) |
 
 > [!NOTE]
-> **Ghi chú bằng chứng ảnh (Screenshots):** Toàn bộ chi tiết request/response đã được lưu trong [`reports/newman/fr03_newman_report.html`](newman/fr03_newman_report.html), [`reports/newman/fr07_newman_report.html`](newman/fr07_newman_report.html), [`reports/newman/fr17_newman_report.html`](newman/fr17_newman_report.html) và các log CLI tương ứng. Hãy đính kèm ảnh chụp màn hình Postman/Newman tương ứng vào từng GitHub Issue `#1`–`#17` và lưu bản sao vào `reports/screenshots/`.
+> **Bằng chứng thực thi:** Toàn bộ 17 GitHub Issues (`#1`–`#17`) đều đã được đính kèm ảnh chụp request/response thực tế trên trang [GitHub Issues](https://github.com/hoangphi117/HW06/issues), cùng với chi tiết log tại [`reports/newman/fr03_newman_report.html`](newman/fr03_newman_report.html), [`reports/newman/fr07_newman_report.html`](newman/fr07_newman_report.html), [`reports/newman/fr17_newman_report.html`](newman/fr17_newman_report.html) và ảnh Postman Console [`reports/screenshots/call_api.png`](screenshots/call_api.png).

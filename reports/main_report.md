@@ -72,6 +72,8 @@ Toàn bộ dữ liệu chi tiết từng test case được tổng hợp tại f
   7. **Data-Driven Runner** với 3 CSV files (`data_fr03.csv`, `data_fr07.csv`, `data_fr17.csv` — tổng 22 iterations).
   8. **Postman Console** & **Newman CLI + `newman-reporter-htmlextra`** xác minh target `http://localhost:3000` và header `X-Student-Id: 23120320`.
 
+![Postman Console — X-Student-Id: 23120320 on http://localhost:3000](screenshots/call_api.png)
+
 ---
 
 ## 5. CI/CD Pipeline Summary (GitHub Actions)
@@ -81,6 +83,8 @@ Toàn bộ dữ liệu chi tiết từng test case được tổng hợp tại f
   1. **Sample Commit 1 (All-Passing ✅):** Commit [`4ca2988`](https://github.com/hoangphi117/HW06/commit/4ca2988e7eb206af82205df66dbd299ecf699d5f) | Actions [Run #47360357646](https://github.com/hoangphi117/HW06/actions/runs/47360357646) — **13/13 assertions PASSED (0 failed)**, pipeline **SUCCESS**.
   2. **Sample Commit 2 (1 Failing Test Case ❌):** Commit [`e142a53`](https://github.com/hoangphi117/HW06/commit/e142a536db689ff84b29a3ef37b15d1809928d47) | Actions [Run #47360510413](https://github.com/hoangphi117/HW06/actions/runs/47360510413) — **12 passed / 1 failed** (`AssertionError: [CI-GATE FAIL DEMO] OTP must be 6 digits (SEC-07): expected '4232' to match /^\d{6}$/`), pipeline **FAILED (exit code 1)** đúng thiết kế.
 - **Khôi phục Green CI:** Commit [`bfffbf0`](https://github.com/hoangphi117/HW06/commit/bfffbf0f3c861c94ca24cb8c0425e4c5c5541054) | Actions [Run #47360811234](https://github.com/hoangphi117/HW06/actions/runs/47360811234) — **SUCCESS ✅**.
+
+![GitHub Actions CI/CD Pipeline Runs (Pass #1, 1-Fail #2, Restored #3/#4)](screenshots/ci_cd.png)
 
 ---
 
