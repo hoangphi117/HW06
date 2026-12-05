@@ -1,3 +1,33 @@
+commit 79671f8763d40974abce4e3c4f5844d13d2ac0ae
+Author: hoangphi117 <nghphi1206@gmail.com>
+Date:   Sat Dec 5 11:06:13 2026 +0700
+
+    docs: add Agent Skill YouTube demo link and sync cleaned skill & diagram
+
+ README.md                                          | Bin 19908 -> 20324 bytes
+ agent-skill/README.md                              |  15 ++--
+ agent-skill/diagram.png                            | Bin 119838 -> 100895 bytes
+ agent-skill/eshop-api-test-generator/SKILL.md      |  16 ++--
+ .../references/ai-audit-template.md                |  22 -----
+ .../references/step-prompts.md                     |  90 ---------------------
+ agent-skill/pseudocode.md                          |  12 +--
+ agent-skill/pseudocode.py                          |  43 ++--------
+ reports/ai_audit_report.md                         |  33 +++++++-
+ reports/ai_audit_report.pdf                        | Bin 426562 -> 410135 bytes
+ reports/ai_critique.pdf                            | Bin 107957 -> 107391 bytes
+ reports/main_report.md                             |   5 +-
+ reports/main_report.pdf                            | Bin 672298 -> 664534 bytes
+ 13 files changed, 56 insertions(+), 180 deletions(-)
+
+commit 33fd4a739ca3c97fd40134a9b1aef1777008befc
+Author: hoangphi117 <nghphi1206@gmail.com>
+Date:   Fri Dec 4 22:38:42 2026 +0700
+
+    docs(stage6): update git_commit_log.txt with final submission artifacts
+
+ git_commit_log.txt | 33 +++++++++++++++++++++++++++++++++
+ 1 file changed, 33 insertions(+)
+
 commit c7e014fa245c82e246718bc125be47042197bab7
 Author: hoangphi117 <nghphi1206@gmail.com>
 Date:   Fri Dec 4 22:38:42 2026 +0700
