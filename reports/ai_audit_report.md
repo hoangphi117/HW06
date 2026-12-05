@@ -1,11 +1,12 @@
 # AI Audit Report — Interaction Log (HW06 – API Testing)
 
 > **Mandatory Declaration (Section 9):**
-> *"I use AI tools for the following tasks,"*
+> _"I use AI tools for the following tasks,"_
+>
 > - Designing and structuring the reusable Agent Skill (`eshop-api-test-generator`) and pseudocode.
 > - Multi-step specification extraction and test case generation (`Pass 0`–`Pass 4`) for `FR-03`, `FR-07`, and `FR-17`.
 > - Assisting with Postman Collection JSON / Newman script scaffolding and CI/CD YAML drafting.
-> *(All AI outputs were strictly audited, corrected, extended with manual security/state cases, and executed locally against `http://localhost:3000` by student `23120320`.)*
+>   _(All AI outputs were strictly audited, corrected, extended with manual security/state cases, and executed locally against `http://localhost:3000` by student `23120320`.)_
 
 - **Companion AI Critique (243 words):** [`reports/ai_critique.md`](ai_critique.md) | [`reports/ai_critique.pdf`](ai_critique.pdf)
 
@@ -14,18 +15,30 @@
 ## Interaction Log (16 Recorded Sessions)
 
 ### Interaction #1 — Stage 1: Agent Skill Design & Pseudocode
+
 - **AI Tool:** Antigravity AI Assistant
 - **Date & Time:** 2026-12-04 15:25 (+07:00)
 - **Task / Pass:** Design `eshop-api-test-generator` SKILL.md, step prompt templates, and Python/Markdown pseudocode
 - **Prompt:**
   > Bắt đầu ngay giai đoạn 1 đi (Thiết kế Agent Skill theo `PLAN.md` để áp dụng cho `FR-03`, `FR-07`, `FR-17`).
 - **AI Output:**
-  > Generated `agent-skill/eshop-api-test-generator/SKILL.md`, `references/step-prompts.md`, `references/ai-audit-template.md`, `pseudocode.md`, `pseudocode.py`, and diagram guidelines in `agent-skill/README.md`.
+  > Đã hoàn thành phần thiết kế và cài đặt mã nguồn/tài liệu cho Giai đoạn 1 (Agent Skill – Mức Create G9.5) trong thư mục agent-skill/:
+  > Các tệp đã tạo
+  > Reusable Agent Skill (eshop-api-test-generator):
+  > SKILL.md: Định nghĩa quy trình sinh test case 4 pass tách biệt (Domain Partitions $\rightarrow$ State Transitions $\rightarrow$ Security SEC-01–SEC-07 $\rightarrow$ Schema Validation), cổng kiểm tra $\ge 35$ test cases/API, trạng thái chờ kiểm duyệt PENDING_AUDIT, và ràng buộc ghi AI Audit Log.
+  > step-prompts.md: Bộ prompt theo từng bước (Pass 0 $\rightarrow$ Pass 4) để không vi phạm lỗi 1-shot prompt.
+  > ai-audit-template.md: Mẫu ghi nhận log chuẩn Mục 9 (Tool, Date/Time, Prompt, Output).
+  > Pseudocode:
+  > pseudocode.md: Mô tả quyết định thiết kế và thuật toán dạng mã giả chuẩn (Generate_EShop_API_Test_Suite).
+  > pseudocode.py: Mã giả Python minh họa luồng 4 pass, hàm khử trùng lặp deduplicate_cases, xuất Postman skeleton build_postman_skeleton kèm pre-request script X-Student-Id, và record_audit (đã kiểm tra cú pháp bằng python -m py_compile thành công).
+  > Hướng dẫn tự vẽ sơ đồ & vận hành:
+  > README.md: Cấu trúc thư mục, hướng dẫn tự vẽ sơ đồ và cách dùng Skill.
 - **Human Review Action:** Verified `pseudocode.py` syntax via `py_compile`, self-drew `agent-skill/diagram.png` on Draw.io based on Mermaid layout reference, and committed Stage 1 (`b6b3089`).
 
 ---
 
 ### Interaction #2 — FR-03 Pass 0: Spec Extraction
+
 - **AI Tool:** Antigravity AI Assistant (executing `eshop-api-test-generator`)
 - **Date & Time:** 2026-12-04 16:35 (+07:00)
 - **Task / Pass:** FR-03 Pass 0 — Spec Extraction
@@ -38,6 +51,7 @@
 ---
 
 ### Interaction #3 — FR-03 Pass 1: Domain Partitions (EP & BVA)
+
 - **AI Tool:** Antigravity AI Assistant (executing `eshop-api-test-generator`)
 - **Date & Time:** 2026-12-04 16:36 (+07:00)
 - **Task / Pass:** FR-03 Pass 1 — Domain Partitions (`>= 12` TCs)
@@ -50,6 +64,7 @@
 ---
 
 ### Interaction #4 — FR-03 Pass 2: State Transitions
+
 - **AI Tool:** Antigravity AI Assistant (executing `eshop-api-test-generator`)
 - **Date & Time:** 2026-12-04 16:37 (+07:00)
 - **Task / Pass:** FR-03 Pass 2 — State Transitions (`>= 7` TCs)
@@ -62,6 +77,7 @@
 ---
 
 ### Interaction #5 — FR-03 Pass 3: Security Testing (`SEC-01`–`SEC-07`)
+
 - **AI Tool:** Antigravity AI Assistant (executing `eshop-api-test-generator`)
 - **Date & Time:** 2026-12-04 16:38 (+07:00)
 - **Task / Pass:** FR-03 Pass 3 — Security Testing (`>= 10` TCs)
@@ -74,6 +90,7 @@
 ---
 
 ### Interaction #6 — FR-03 Pass 4: Schema Validation
+
 - **AI Tool:** Antigravity AI Assistant (executing `eshop-api-test-generator`)
 - **Date & Time:** 2026-12-04 16:39 (+07:00)
 - **Task / Pass:** FR-03 Pass 4 — Schema Validation (`>= 6` TCs)
@@ -86,6 +103,7 @@
 ---
 
 ### Interaction #7 — FR-07 Pass 0: Spec Extraction
+
 - **AI Tool:** Antigravity AI Assistant (executing `eshop-api-test-generator`)
 - **Date & Time:** 2026-12-04 20:59 (+07:00)
 - **Task / Pass:** FR-07 Pass 0 — Spec Extraction
@@ -98,6 +116,7 @@
 ---
 
 ### Interaction #8 — FR-07 Pass 1: Domain Partitions (EP & BVA)
+
 - **AI Tool:** Antigravity AI Assistant (executing `eshop-api-test-generator`)
 - **Date & Time:** 2026-12-04 21:00 (+07:00)
 - **Task / Pass:** FR-07 Pass 1 — Domain Partitions (`>= 12` TCs)
@@ -110,6 +129,7 @@
 ---
 
 ### Interaction #9 — FR-07 Pass 2: State Transitions
+
 - **AI Tool:** Antigravity AI Assistant (executing `eshop-api-test-generator`)
 - **Date & Time:** 2026-12-04 21:01 (+07:00)
 - **Task / Pass:** FR-07 Pass 2 — State Transitions (`>= 7` TCs)
@@ -122,6 +142,7 @@
 ---
 
 ### Interaction #10 — FR-07 Pass 3: Security Testing (`SEC-01`–`SEC-07`)
+
 - **AI Tool:** Antigravity AI Assistant (executing `eshop-api-test-generator`)
 - **Date & Time:** 2026-12-04 21:02 (+07:00)
 - **Task / Pass:** FR-07 Pass 3 — Security Testing (`>= 10` TCs)
@@ -134,6 +155,7 @@
 ---
 
 ### Interaction #11 — FR-07 Pass 4: Schema Validation
+
 - **AI Tool:** Antigravity AI Assistant (executing `eshop-api-test-generator`)
 - **Date & Time:** 2026-12-04 21:03 (+07:00)
 - **Task / Pass:** FR-07 Pass 4 — Schema Validation (`>= 6` TCs)
@@ -146,6 +168,7 @@
 ---
 
 ### Interaction #12 — FR-17 Pass 0: Spec Extraction
+
 - **AI Tool:** Antigravity AI Assistant (executing `eshop-api-test-generator`)
 - **Date & Time:** 2026-12-04 21:36 (+07:00)
 - **Task / Pass:** FR-17 Pass 0 — Spec Extraction
@@ -158,6 +181,7 @@
 ---
 
 ### Interaction #13 — FR-17 Pass 1: Domain Partitions (EP & BVA)
+
 - **AI Tool:** Antigravity AI Assistant (executing `eshop-api-test-generator`)
 - **Date & Time:** 2026-12-04 21:36 (+07:00)
 - **Task / Pass:** FR-17 Pass 1 — Domain Partitions (`>= 12` TCs)
@@ -170,6 +194,7 @@
 ---
 
 ### Interaction #14 — FR-17 Pass 2: State Transitions
+
 - **AI Tool:** Antigravity AI Assistant (executing `eshop-api-test-generator`)
 - **Date & Time:** 2026-12-04 21:36 (+07:00)
 - **Task / Pass:** FR-17 Pass 2 — State Transitions (`>= 7` TCs)
@@ -182,6 +207,7 @@
 ---
 
 ### Interaction #15 — FR-17 Pass 3: Security Testing (`SEC-01`–`SEC-07`)
+
 - **AI Tool:** Antigravity AI Assistant (executing `eshop-api-test-generator`)
 - **Date & Time:** 2026-12-04 21:36 (+07:00)
 - **Task / Pass:** FR-17 Pass 3 — Security Testing (`>= 10` TCs)
@@ -194,6 +220,7 @@
 ---
 
 ### Interaction #16 — FR-17 Pass 4: Schema Validation
+
 - **AI Tool:** Antigravity AI Assistant (executing `eshop-api-test-generator`)
 - **Date & Time:** 2026-12-04 21:36 (+07:00)
 - **Task / Pass:** FR-17 Pass 4 — Schema Validation (`>= 6` TCs)

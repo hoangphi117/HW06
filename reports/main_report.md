@@ -3,6 +3,7 @@
 - **Course / Assignment:** Software Testing (`HW06 – API Testing`)
 - **Student ID:** `23120320`
 - **Public GitHub Repository:** <https://github.com/hoangphi117/HW06>
+- **Agent Skill Demo Video (YouTube):** <https://youtu.be/QLDdLB2AS-4>
 - **SUT Tested:** EShop (`https://github.com/ttbhanh/eshop-sut`) running locally on **`http://localhost:3000`**
 - **Request Tracing Header:** `X-Student-Id: 23120320` (injected automatically on every request via Postman Collection-level Pre-request Script)
 
@@ -24,7 +25,7 @@
 
 - **Sơ đồ kiến trúc tự vẽ (Anti-AI-Cheat):** [`agent-skill/diagram.png`](../agent-skill/diagram.png)
 - **Mã giả & cài đặt tham chiếu:** [`agent-skill/pseudocode.md`](../agent-skill/pseudocode.md), [`agent-skill/pseudocode.py`](../agent-skill/pseudocode.py)
-- **Hướng dẫn & Prompt từng bước:** [`agent-skill/eshop-api-test-generator/references/step-prompts.md`](../agent-skill/eshop-api-test-generator/references/step-prompts.md)
+- **Video Demo Agent Skill (YouTube):** <https://youtu.be/QLDdLB2AS-4>
 
 ### Luồng xử lý 5-Pass có kiểm soát ngưỡng
 
@@ -32,7 +33,7 @@
 2. **Pass 1 — Domain Partitions (EP & BVA):** $\ge 12$ test cases cho từng tham số (valid, invalid format, biên `<= 0`, biên độ dài/ngày tháng, `null`, thiếu trường, sai kiểu).
 3. **Pass 2 — State Transitions:** $\ge 7$ test cases cho vòng đời trạng thái hợp lệ, nhảy cóc bước, lặp lại thao tác xóa/OTP, và cô lập trạng thái.
 4. **Pass 3 — Security (`SEC-01`–`SEC-07`):** $\ge 10$ test cases cho Auth bypass, Role Escalation, IDOR, Price Tampering, SQLi, Stored XSS, Mass Assignment, và OTP abuse.
-5. **Pass 4 — Schema Validation + Quality Gate:** $\ge 6$ test cases cho `Content-Type`, kiểu trường JSON và kiểm tra không lộ stack trace. Nếu tổng AI test cases $< 35$, Skill tự động quay vòng bổ sung trước khi xuất bảng và ghi **AI Audit Log**.
+5. **Pass 4 — Schema Validation + Quality Gate:** $\ge 6$ test cases cho `Content-Type`, kiểu trường JSON và kiểm tra không lộ stack trace. Nếu tổng AI test cases $< 35$, Skill tự động quay vòng bổ sung trước khi xuất bảng ở trạng thái `PENDING_AUDIT` (phần nhập prompt từng bước và ghi **AI Audit Log** được thực hiện thủ công để đảm bảo kiểm soát).
 
 ![Agent Skill Architecture Diagram](../agent-skill/diagram.png)
 

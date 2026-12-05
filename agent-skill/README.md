@@ -4,11 +4,10 @@ Thư mục này chứa thiết kế và hiện thực của **AI-driven API Test
 
 ## 1. Cấu trúc thư mục
 
-- [`eshop-api-test-generator/SKILL.md`](eshop-api-test-generator/SKILL.md): Định nghĩa Reusable Agent Skill (quy trình 4 pass tách biệt, cổng kiểm tra `>= 35` test cases/API, `PENDING_AUDIT` gate và rule ghi log).
-- [`eshop-api-test-generator/references/step-prompts.md`](eshop-api-test-generator/references/step-prompts.md): Bộ prompt theo từng bước (`Spec Extraction` $\rightarrow$ `Domain Partitions` $\rightarrow$ `State Transitions` $\rightarrow$ `Security SEC-01..07` $\rightarrow$ `Schema Validation`).
-- [`eshop-api-test-generator/references/ai-audit-template.md`](eshop-api-test-generator/references/ai-audit-template.md): Template chuẩn Mục 9 để ghi nhận mọi lần tương tác AI.
+- [`eshop-api-test-generator/SKILL.md`](eshop-api-test-generator/SKILL.md): Định nghĩa Reusable Agent Skill (quy trình 4 pass tách biệt, cổng kiểm tra `>= 35` test cases/API và `PENDING_AUDIT` gate; prompt từng bước và ghi nhận AI Audit Log do người dùng thực hiện thủ công).
 - [`pseudocode.md`](pseudocode.md) & [`pseudocode.py`](pseudocode.py): Mã giả chi tiết cho kiến trúc generator.
-- `diagram.png` _(Bạn tự vẽ — xem hướng dẫn bên dưới)_.
+- [`diagram.png`](diagram.png): Sơ đồ kiến trúc tự vẽ (Anti-AI-Cheat, Mục 7 & Mục 11).
+- **Video Demo Agent Skill (YouTube):** <https://youtu.be/QLDdLB2AS-4>
 
 ---
 
@@ -30,7 +29,7 @@ Thư mục này chứa thiết kế và hiện thực của **AI-driven API Test
    - **Pass 2:** State Transitions (Valid, Out-of-order, Terminal, $\ge 7$ TCs)
    - **Pass 3:** Security (`SEC-01..07`, IDOR, RBAC, SQLi/XSS, $\ge 10$ TCs)
    - **Pass 4:** Schema Validation (Status, JSON shape, No secret leak, $\ge 6$ TCs)
-   - _(Mỗi Pass đều có mũi tên nối ra **AI Audit Log** để lưu Tool + Timestamp + Prompt + Output)_
+   - _(Prompt từng Pass và ghi nhận **AI Audit Log** được thực hiện thủ công bởi người kiểm thử)_
 4. **Decision Gate (Hình thoi):**
    - `Deduplicate & Unique TCs >= 35?`
    - Nhánh **No** $\rightarrow$ quay lại `Gap Expansion Prompt` bổ sung boundary/negative cases.
@@ -48,6 +47,6 @@ Thư mục này chứa thiết kế và hiện thực của **AI-driven API Test
 
 1. Chọn 1 FR cần kiểm thử (`FR-03` $\rightarrow$ `FR-07` $\rightarrow$ `FR-17`).
 2. Trích xuất phần spec tương ứng từ `api_specification.md` và `README.md` của `eshop-sut`.
-3. Chạy lần lượt **Pass 0 $\rightarrow$ Pass 1 $\rightarrow$ Pass 2 $\rightarrow$ Pass 3 $\rightarrow$ Pass 4** theo `references/step-prompts.md`.
-4. Sau mỗi Pass, ghi ngay log vào file `reports/ai_audit_report.md` theo mẫu `references/ai-audit-template.md` và tạo **Git commit** riêng cho từng bước.
-5. _(Khuyến khích)_ Quay màn hình thao tác chạy Agent Skill sinh test cho `FR-03`, upload YouTube (Unlisted/Public) để chèn link demo vào báo cáo (Mục 7).
+3. Chạy lần lượt **Pass 0 $\rightarrow$ Pass 1 $\rightarrow$ Pass 2 $\rightarrow$ Pass 3 $\rightarrow$ Pass 4** bằng cách tự nhập prompt từng bước theo hướng dẫn trong `SKILL.md`.
+4. Sau mỗi Pass, tự ghi nhận prompt và kết quả vào file `reports/ai_audit_report.md` (theo Mục 9) và tạo **Git commit** riêng cho từng bước.
+5. **Video Demo thực thi Agent Skill (Mục 7):** Xem minh họa chạy Skill sinh test cases cho `FR-03` tại <https://youtu.be/QLDdLB2AS-4>.

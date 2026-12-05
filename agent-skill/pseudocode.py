@@ -1,11 +1,10 @@
 """
 Reference Python Pseudocode for EShop AI-Driven API Test Generator (HW06 - G9.5)
 Demonstrates the 4-pass guided prompting pipeline, deduplication gate (>= 35 TCs/API),
-AI Audit Log capture, and Postman Collection skeleton export with X-Student-Id.
+and Postman Collection skeleton export with X-Student-Id.
 """
 
-from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from dataclasses import dataclass
 from typing import Callable, Dict, List, Tuple
 import hashlib
 import json
@@ -36,15 +35,6 @@ class TestCase:
     source: str = "AI_GENERATED"         # AI_GENERATED | MANUAL_EXTENSION
 
 
-@dataclass
-class AuditLogEntry:
-    tool_name: str
-    timestamp: str
-    task_stage: str
-    prompt: str
-    ai_output: str
-
-
 PASS_PLAN: List[Tuple[str, int]] = [
     ("Domain Partition", 12),
     ("State Transition", 7),
@@ -61,24 +51,6 @@ SEC_RULES: List[str] = [
     "SEC-06: Block client-side mass assignment (e.g., role, price tampering)",
     "SEC-07: OTP >= 6 digits, expiring, single-use, bound to requesting email",
 ]
-
-
-def record_audit(
-    audit_log: List[AuditLogEntry],
-    tool_name: str,
-    stage: str,
-    prompt: str,
-    output: str,
-) -> None:
-    audit_log.append(
-        AuditLogEntry(
-            tool_name=tool_name,
-            timestamp=datetime.now(timezone.utc).astimezone().isoformat(timespec="minutes"),
-            task_stage=stage,
-            prompt=prompt,
-            ai_output=output,
-        )
-    )
 
 
 def deduplicate_cases(cases: List[TestCase]) -> List[TestCase]:
@@ -141,17 +113,14 @@ def generate_api_test_suite(
     target_frs: List[str],
     student_id: str,
     llm_invoke: Callable[[str], str],
-    tool_name: str = "LLM-Assistant",
     min_cases_per_fr: int = 35,
-) -> Tuple[Dict[str, List[TestCase]], Dict, List[AuditLogEntry]]:
-    audit_log: List[AuditLogEntry] = []
+) -> Tuple[Dict[str, List[TestCase]], Dict]:
     generated_suite: Dict[str, List[TestCase]] = {}
 
     for fr_id in target_frs:
         # Step 1: Extract structured contract
         extract_prompt = f"Extract endpoints, params, state rules, and schemas for {fr_id} from:\n{raw_spec}"
         contract_raw = llm_invoke(extract_prompt)
-        record_audit(audit_log, tool_name, f"{fr_id} - Spec Extraction", extract_prompt, contract_raw)
 
         # Step 2: 4-Pass Guided Generation
         fr_cases: List[TestCase] = []
@@ -161,7 +130,6 @@ def generate_api_test_suite(
                 f"Contract:\n{contract_raw}\nSecurity baseline:\n" + "\n".join(SEC_RULES)
             )
             pass_output = llm_invoke(pass_prompt)
-            record_audit(audit_log, tool_name, f"{fr_id} - {technique}", pass_prompt, pass_output)
             # In real execution, parse JSON/Markdown table into List[TestCase]
             # parsed = parse_test_cases(pass_output, fr_id, technique)
             # fr_cases.extend(parsed)
@@ -171,12 +139,11 @@ def generate_api_test_suite(
         while len(fr_cases) < min_cases_per_fr:
             needed = min_cases_per_fr - len(fr_cases)
             expand_prompt = f"Add {needed} missing boundary/negative cases for {fr_id} avoiding duplicates."
-            expand_output = llm_invoke(expand_prompt)
-            record_audit(audit_log, tool_name, f"{fr_id} - Gap Expansion", expand_prompt, expand_output)
+            _ = llm_invoke(expand_prompt)
             break  # Exit placeholder loop in pseudocode representation
 
         generated_suite[fr_id] = fr_cases
 
     # Step 4: Export Postman skeleton with X-Student-Id pre-request script
     postman_collection = build_postman_skeleton(generated_suite, student_id=student_id)
-    return generated_suite, postman_collection, audit_log
+    return generated_suite, postman_collection

@@ -19,11 +19,11 @@ Generate disciplined, multi-technique backend API test suites (>= 35 test cases 
 
 ## Core Rules (Non-Negotiable)
 
-1. **Never one-shot:** Execute the 4 test design passes sequentially per endpoint/FR. Never collapse all techniques into a single generic prompt.
+1. **Never one-shot:** Execute the 4 test design passes sequentially per endpoint/FR as guided step-by-step by the user. Never collapse all techniques into a single generic prompt.
 2. **Minimum volume & balance:** Target `>= 35` test cases per FR across all 4 passes (recommended baseline: ~12 Domain Partition, ~7 State Transition, ~10 Security, ~6 Schema Validation).
 3. **Human-in-the-loop gate:** Mark every generated test case as `PENDING_AUDIT` until a human reviewer labels it `VALID`, `INVALID`, or `INCOMPLETE` and appends `>= 5` manual extension cases.
 4. **SUT isolation & traceability:** Include `X-Student-Id: {{studentId}}` requirement in Postman execution metadata and point `baseUrl` to `http://localhost:3000` (or `127.0.0.1:3000`).
-5. **Mandatory AI Audit Logging:** After every pass, append `{ToolName, Timestamp, Prompt, OutputSummary/Output}` to the session AI Audit Log using `references/ai-audit-template.md`.
+5. **Manual audit readiness:** Keep every pass response clearly separated and structured so the user can manually record prompts and outputs into the AI Audit Report after the session.
 
 ## Workflow
 
@@ -45,9 +45,9 @@ Step 3: Deduplication & Minimum Count Gate (count >= 35?)
   └─ If < 35 → expand boundary & negative partitions
        │
        ▼
-Step 4: Export & Audit Hook
+Step 4: Export & Handoff
   ├─ Structured Test Table (CSV/Excel-ready + Postman Assertion hints)
-  └─ AI Audit Log entry (Tool, Date/Time, Prompt, Output)
+  └─ Human Audit Gate (`PENDING_AUDIT` + manual AI Audit Log)
 ```
 
 ### Step 1: Extract Target API Contract
@@ -61,7 +61,7 @@ From `api_specification.md` and EShop requirements (`FR-XX`, `SEC-01`–`SEC-07`
 
 ### Step 2: Run the 4 Generation Passes Sequentially
 
-Load `references/step-prompts.md` and run **one pass at a time**:
+Run **one pass at a time** according to the user's step-by-step prompts (wait for or follow each pass cleanly rather than merging all techniques):
 
 1. **Pass 1 — Domain Partitions (EP + BVA):**
    - For every parameter, generate valid equivalence classes, invalid classes, boundary values (`min-1`, `min`, `min+1`, `max-1`, `max`, `max+1`), null/missing fields, empty strings, and wrong data types.
@@ -80,9 +80,9 @@ Before finalizing the generated draft:
 - Ensure every test case contains all required output columns:
   `TC_ID | FR_ID | Endpoint | Technique | Title | Preconditions | Input_Payload | Expected_Status | Expected_Schema_Or_Behavior | Audit_Status | Audit_Notes`
 
-### Step 4: Emit AI Audit Log & Handoff to Human Review
+### Step 4: Handoff to Human Review & Manual Audit
 
-1. Record the exact prompt and output for each pass into the AI Audit Log using `references/ai-audit-template.md`.
+1. Keep each pass output well-structured so the user can manually record the prompt and output into the AI Audit Report.
 2. Hand off the generated table to the human reviewer for:
    - **Audit:** Label each case `VALID` / `INVALID` / `INCOMPLETE` with reasoning and fix defects.
    - **Extend:** Write `>= 5` additional edge/security/state cases missed by AI and document *why* AI missed them.
@@ -93,4 +93,4 @@ Before finalizing the generated draft:
 - Issuing a single prompt like *"Generate 35 API test cases for FR-03"* (violates the AI-First step-by-step principle).
 - Accepting AI's assumed HTTP status codes (e.g., `200` vs `201` vs `400` vs `401` vs `403`) without checking the actual SUT behavior during Human Audit.
 - Forgetting to include negative schema checks (such as ensuring `password` hash or internal tokens are not leaked in JSON responses).
-- Skipping the AI Audit Log entry after a generation pass.
+- Removing `PENDING_AUDIT` status before human review.
